@@ -1,20 +1,24 @@
-# Practical machine learning: 40 one-hour labs
+# Practical machine learning: 52 one-hour labs
 
-> 40 hands-on labs in the fast.ai style, one hour each, that teach what machine learning can do by predicting a result, running real code on this Mac, breaking it on purpose and rebuilding the key piece from memory. The AI writes the setup code; you do the thinking.
+> 52 hands-on labs in the fast.ai style, one hour each, that teach what machine learning can do by predicting a result, running real code on this Mac, breaking it on purpose and rebuilding the key piece from memory. The AI writes the setup code; you do the thinking.
 
 ```mermaid
-%% Zoom-out: the 7 modules in order, with the capstone each one unlocks
+%% Zoom-out: the 11 modules in the default order, with the capstone each one unlocks
 flowchart LR
     M1[M1 Whole game, labs 01 to 05]:::client -->|five working models| M2[M2 Do not fool yourself, 06 to 11]:::service
     M2 -->|honest evaluation| M3[M3 More of the map, 12 to 18]:::service
     M3 -->|every problem type| M4[M4 Production ML for payments, 19 to 27]:::service
     M4 -->|one model lifecycle| CA[Capstone A card fraud]:::decision
     CA -->|then the internals| M5[M5 Under the hood, 28 to 33]:::store
+    M5 -->|the CS229 core| M8[M8 Classical models, 41 to 44]:::store
+    M5 -->|embeddings and bandits| CD[Capstone D recommendations]:::decision
+    CD -->|full RL| M10[M10 Reinforcement learning, 47 to 49]:::store
     M5 -->|from scratch| M6[M6 Deep nets on a Mac, 34 to 37]:::store
+    M6 -->|unlabelled data and noise| M9[M9 Representations and diffusion, 45 and 46]:::store
     M6 -->|training dynamics| M7[M7 Language models, 38 to 40]:::store
+    M7 -->|predictable training| M11[M11 Training dynamics, 50 to 52]:::store
     M7 -->|demand and ETA| CB[Capstone B ride-hailing]:::decision
     M7 -->|retrieval and a small LLM| CC[Capstone C support triage]:::decision
-    M5 -->|embeddings and bandits| CD[Capstone D recommendations]:::decision
     classDef client   fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#111
     classDef service  fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#111
     classDef store    fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#111
@@ -22,6 +26,7 @@ flowchart LR
 ```
 
 - M4 is the module payments-risk interviews probe hardest: as-of features, label delay, calibration, shadow launches.
+- M8 to M11 bring in what three Stanford courses teach that M1 to M7 did not: CS229 Machine Learning (Spring 2026) for the classical core, contrastive learning, diffusion and reinforcement learning, and CS312 Deep Learning Alchemy (Fall 2026) for training dynamics.
 - Every number a lab asks you to predict was measured on this Mac (Apple M4 Pro, 24 GB) and sits in `answers/`, hidden until you have predicted.
 
 ## How a session runs
@@ -73,6 +78,7 @@ Python 3.13 on purpose: torchvision 0.29.1 refuses Python 3.14.1 and fastai's te
 | M4 | `python -m pip install statsmodels==0.15.0` (lab 25) |
 | M5, M6 | none |
 | M7 | `python -m pip install mlx==0.32.4 mlx-lm==0.32.2` (lab 40) |
+| M8 to M11 | none |
 
 Labs 14 and 15 use a local model through Ollama, on its default `127.0.0.1:11434`. Run `serve` in its own terminal and leave it open; pull from a second one:
 
@@ -95,8 +101,12 @@ Before each lab, run its `--download` and `--smoke` (the lab file's "Before the 
 | [M5. Under the hood: models from scratch](m5-under-the-hood/README.md) | Rebuild SGD, cross-entropy, backprop, a random forest, gradient boosting and embeddings, each in under 20 lines. | [28](m5-under-the-hood/labs/28-sgd-by-hand.md), [29](m5-under-the-hood/labs/29-softmax-and-cross-entropy.md), [30](m5-under-the-hood/labs/30-micrograd.md), [31](m5-under-the-hood/labs/31-random-forest-by-hand.md), [32](m5-under-the-hood/labs/32-gradient-boosting-by-hand.md), [33](m5-under-the-hood/labs/33-embeddings-from-scratch.md) |
 | [M6. Deep nets on a Mac: training dynamics](m6-deep-nets-on-a-mac/README.md) | Convolutions, learning rates, initialization and regularisation, measured on the M4 Pro. | [34](m6-deep-nets-on-a-mac/labs/34-convolutions.md), [35](m6-deep-nets-on-a-mac/labs/35-learning-rates-and-one-cycle.md), [36](m6-deep-nets-on-a-mac/labs/36-initialization.md), [37](m6-deep-nets-on-a-mac/labs/37-overfit-then-regularise.md) |
 | [M7. Language models from scratch](m7-language-models/README.md) | Tokenize, train a small GPT, then decide between prompting and LoRA with a paired eval. | [38](m7-language-models/labs/38-bpe-tokenizer.md), [39](m7-language-models/labs/39-gpt-from-scratch.md), [40](m7-language-models/labs/40-lora-vs-prompting.md) |
+| [M8. Classical models: the CS229 core](m8-classical-models/README.md) | Least squares three ways, Naive Bayes against logistic regression, Gaussian mixtures with EM and PCA, and double descent, from Stanford CS229. | [41](m8-classical-models/labs/41-linear-regression-three-ways.md), [42](m8-classical-models/labs/42-generative-vs-discriminative.md), [43](m8-classical-models/labs/43-gmm-em-and-pca.md), [44](m8-classical-models/labs/44-double-descent.md) |
+| [M9. Representations and generative models: contrastive learning and diffusion](m9-representations-and-diffusion/README.md) | An encoder learned from unlabelled images with a contrastive loss, then a diffusion model built from scratch, from CS229 lectures 11 to 13. | [45](m9-representations-and-diffusion/labs/45-contrastive-learning.md), [46](m9-representations-and-diffusion/labs/46-diffusion-from-scratch.md) |
+| [M10. Reinforcement learning: from MDPs to PPO](m10-reinforcement-learning/README.md) | Value iteration, REINFORCE with a baseline and PPO's clip on synthetic worlds, from CS229 lectures 18 and 20. | [47](m10-reinforcement-learning/labs/47-mdps-and-value-iteration.md), [48](m10-reinforcement-learning/labs/48-reinforce-with-a-baseline.md), [49](m10-reinforcement-learning/labs/49-ppo-clipping.md) |
+| [M11. Deep learning alchemy: training dynamics you can predict](m11-training-dynamics/README.md) | Seed noise and paired comparisons, learning rate against batch size and weight decay, then sharpness and weight averaging, from Stanford CS312. | [50](m11-training-dynamics/labs/50-seed-noise-and-paired-comparisons.md), [51](m11-training-dynamics/labs/51-learning-rate-batch-size-and-weight-decay.md), [52](m11-training-dynamics/labs/52-sharpness-edge-of-stability-and-weight-averaging.md) |
 
-## All 40 labs
+## All 52 labs
 
 | Lab | Title | Module | Level | Runs on | Compute | Status |
 |---|---|---|---|---|---|---|
@@ -140,13 +150,25 @@ Before each lab, run its `--download` and `--smoke` (the lab file's "Before the 
 | [38](m7-language-models/labs/38-bpe-tokenizer.md) | BPE tokenizer: the merge loop, bytes vs characters | M7 | W | cpu | 3 runs x 2 min | todo |
 | [39](m7-language-models/labs/39-gpt-from-scratch.md) | A GPT from scratch: attention, the causal mask and sampling | M7 | W | mps | 3 runs: baseline 5 min, change 1, break 3 | todo |
 | [40](m7-language-models/labs/40-lora-vs-prompting.md) | LoRA on a 4-bit model vs 5-shot prompting: when to fine-tune at all | M7 | S | mlx | 2 runs x 5 min; one step precomputed | todo |
+| [41](m8-classical-models/labs/41-linear-regression-three-ways.md) | Linear regression three ways: normal equations, gradient descent and Newton | M8 | W | cpu | 3 runs x under 1 min | todo |
+| [42](m8-classical-models/labs/42-generative-vs-discriminative.md) | Generative vs discriminative: Naive Bayes against logistic regression | M8 | C | cpu | 3 runs x under 1 min | todo |
+| [43](m8-classical-models/labs/43-gmm-em-and-pca.md) | Gaussian mixtures, EM and PCA | M8 | C | cpu | 3 runs x under 1 min | todo |
+| [44](m8-classical-models/labs/44-double-descent.md) | Double descent: random features through the interpolation threshold | M8 | S | cpu | 3 runs x under 1 min | todo |
+| [45](m9-representations-and-diffusion/labs/45-contrastive-learning.md) | Contrastive learning: an encoder from unlabelled images | M9 | S | mps | 3 runs x at most 2 min | todo |
+| [46](m9-representations-and-diffusion/labs/46-diffusion-from-scratch.md) | Diffusion from scratch: a DDPM on 8 Gaussians | M9 | W | cpu | 3 runs x at most 2.5 min | todo |
+| [47](m10-reinforcement-learning/labs/47-mdps-and-value-iteration.md) | MDPs and value iteration in a slippery cliff world | M10 | W | cpu | 3 runs x under 10 s | todo |
+| [48](m10-reinforcement-learning/labs/48-reinforce-with-a-baseline.md) | REINFORCE with a baseline on CartPole | M10 | C | cpu | 3 runs x up to 3 min | todo |
+| [49](m10-reinforcement-learning/labs/49-ppo-clipping.md) | PPO clipping: reuse each batch for 10 epochs | M10 | S | cpu | 3 runs x 1.5 to 3 min | todo |
+| [50](m11-training-dynamics/labs/50-seed-noise-and-paired-comparisons.md) | Seed noise and paired comparisons | M11 | B | cpu | 3 runs: baseline 1 min, change 1, break 2 | todo |
+| [51](m11-training-dynamics/labs/51-learning-rate-batch-size-and-weight-decay.md) | Learning rate, batch size and weight decay | M11 | C | mps | 3 runs: baseline 3 min, change 2, break 2 | todo |
+| [52](m11-training-dynamics/labs/52-sharpness-edge-of-stability-and-weight-averaging.md) | Sharpness, the edge of stability and weight averaging | M11 | S | cpu | 3 runs: baseline 1 min, change 1, break 2 | todo |
 
 Compute is measured from the reference runs on this Mac. A precomputed step runs over the 6-minute cap; you get its stored result after you predict it.
 
 ## Which order
 
-- **Default:** module order, 01 to 40, with Capstone A after M4, Capstone D after M5, and Capstones B and C after M7.
-- **Interview track** (for an ML design round within a few months; every lab still comes after the labs it reads from): [01](m1-whole-game/labs/01-pet-breeds.md), [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md), [02](m1-whole-game/labs/02-ship-it.md), [04](m1-whole-game/labs/04-text-bag-of-words-vs-transformer.md), [05](m1-whole-game/labs/05-recommender-embeddings.md), [06](m2-dont-fool-yourself/labs/06-leak-through-preprocessing.md), [07](m2-dont-fool-yourself/labs/07-post-outcome-leak.md), [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md), [09](m2-dont-fool-yourself/labs/09-metrics-for-rare-events.md), [10](m2-dont-fool-yourself/labs/10-random-vs-time-split.md), [11](m2-dont-fool-yourself/labs/11-error-analysis.md), [19](m4-production-ml-payments/labs/19-as-of-features.md), [12](m3-more-of-the-map/labs/12-lexical-vs-dense-retrieval.md), [14](m3-more-of-the-map/labs/14-llm-judge.md), [15](m3-more-of-the-map/labs/15-llm-in-production.md), [21](m4-production-ml-payments/labs/21-delayed-labels.md), [22](m4-production-ml-payments/labs/22-calibration-and-thresholds.md), [23](m4-production-ml-payments/labs/23-selective-labels-and-exploration.md), [16](m3-more-of-the-map/labs/16-forecast-demand.md), [20](m4-production-ml-payments/labs/20-training-serving-skew.md), [24](m4-production-ml-payments/labs/24-shadow-challenger.md), [25](m4-production-ml-payments/labs/25-experiments-with-late-labels.md), [17](m3-more-of-the-map/labs/17-anomaly-windows.md), [26](m4-production-ml-payments/labs/26-drift-monitoring.md), [13](m3-more-of-the-map/labs/13-two-stage-retrieval-and-ranking.md), [27](m4-production-ml-payments/labs/27-audit-an-ai-written-pipeline.md), then [Capstone A](capstones/a-card-fraud/README.md) with its timed mock, then 18, 28 to 40, and Capstones B and C. At 3 sessions a week, Capstone A starts in about week 9.
+- **Default:** M1 to M4, Capstone A, M5, M8, Capstone D, M10, M6, M9, M7, then M11 and Capstones B and C. Each new module comes after the labs it builds on: M8 after labs 28, 29 and 18; M10 after M5 and Capstone D; M9 after M6 and lab 12; M11 after M6 and lab 39.
+- **Interview track** (for an ML design round within a few months; every lab still comes after the labs it reads from): [01](m1-whole-game/labs/01-pet-breeds.md), [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md), [02](m1-whole-game/labs/02-ship-it.md), [04](m1-whole-game/labs/04-text-bag-of-words-vs-transformer.md), [05](m1-whole-game/labs/05-recommender-embeddings.md), [06](m2-dont-fool-yourself/labs/06-leak-through-preprocessing.md), [07](m2-dont-fool-yourself/labs/07-post-outcome-leak.md), [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md), [09](m2-dont-fool-yourself/labs/09-metrics-for-rare-events.md), [10](m2-dont-fool-yourself/labs/10-random-vs-time-split.md), [11](m2-dont-fool-yourself/labs/11-error-analysis.md), [19](m4-production-ml-payments/labs/19-as-of-features.md), [12](m3-more-of-the-map/labs/12-lexical-vs-dense-retrieval.md), [14](m3-more-of-the-map/labs/14-llm-judge.md), [15](m3-more-of-the-map/labs/15-llm-in-production.md), [21](m4-production-ml-payments/labs/21-delayed-labels.md), [22](m4-production-ml-payments/labs/22-calibration-and-thresholds.md), [23](m4-production-ml-payments/labs/23-selective-labels-and-exploration.md), [16](m3-more-of-the-map/labs/16-forecast-demand.md), [20](m4-production-ml-payments/labs/20-training-serving-skew.md), [24](m4-production-ml-payments/labs/24-shadow-challenger.md), [25](m4-production-ml-payments/labs/25-experiments-with-late-labels.md), [17](m3-more-of-the-map/labs/17-anomaly-windows.md), [26](m4-production-ml-payments/labs/26-drift-monitoring.md), [13](m3-more-of-the-map/labs/13-two-stage-retrieval-and-ranking.md), [27](m4-production-ml-payments/labs/27-audit-an-ai-written-pipeline.md), then [Capstone A](capstones/a-card-fraud/README.md) with its timed mock, then 18, 28 to 40, and Capstones B and C. At 3 sessions a week, Capstone A starts in about week 9. M8 to M11 come after this track, in the default order; lab 50 (seed noise and paired comparisons) is the one to pull forward if an interviewer may ask how you know an offline win is real.
 - **Minimum path** (12 labs, the interview-weighted core):
 
 1. [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md) Tabular in ten minutes: majority baseline, logistic regression and LightGBM
@@ -163,7 +185,7 @@ Compute is measured from the reference runs on this Mac. A precomputed step runs
 12. [13](m3-more-of-the-map/labs/13-two-stage-retrieval-and-ranking.md) Two-stage retrieval, then ranking: how much can the re-ranker recover?
 
   With 3 more hours, add [32](m5-under-the-hood/labs/32-gradient-boosting-by-hand.md) Gradient boosting by hand, [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md) Reason codes and [26](m4-production-ml-payments/labs/26-drift-monitoring.md) Drift.
-- **Pace:** at 3 sessions a week the 40 labs take about 13.5 weeks and the 16 capstone sessions about 5.5 more, about 19 weeks in all, plus about 3 hours a week of borrowed video as the second contact. Labs 30, 38 and 39 need their video before the lab (2 evenings each), so put them in lighter weeks.
+- **Pace:** at 3 sessions a week the 52 labs take about 17.5 weeks and the 16 capstone sessions about 5.5 more, about 23 weeks in all, plus about 3 hours a week of borrowed video as the second contact. Labs 30, 38 and 39 need their video before the lab (2 evenings each), so put them in lighter weeks.
 
 ## Concepts come back
 
@@ -172,16 +194,18 @@ Compute is measured from the reference runs on this Mac. A precomputed step runs
 | Leakage | 03 | 06, 07, 10, 16, 19, 20, 27, 39 |
 | Baselines first | 03 | 05, 09, 12, 16, 28 |
 | Thresholds and calibration | 09 | 22, 23, 24 |
-| Embeddings | 05 | 12, 13, 33, 38 |
+| Embeddings | 05 | 12, 13, 33, 38, 45 |
 | Time-based splits | 10 | 16, 19, 21, 26 |
 | Latency budgets | 02 | 13, 15, 24 |
-| Overfitting | 05 | 31, 32, 37, 40 |
+| Overfitting | 05 | 31, 32, 37, 40, 44 |
 | Gradient boosting | 03 | 08, 16, 19, 32, Capstone A |
 | Feature importance | 07 | 08, Capstone A |
-| Cross-entropy | 29 | 32, 39, 40 |
-| Bias and variance | 05 | 31, 32, 37 |
-| Feedback loops and selection bias | 05 | 13, 23, Capstones A and D |
+| Cross-entropy | 29 | 32, 39, 40, 45 |
+| Bias and variance | 05 | 31, 32, 37, 44 |
+| Feedback loops and selection bias | 05 | 13, 23, 47, 48, 49, Capstones A and D |
 | Cost per prediction | 02 | 04, 15, 24 |
+| Learning rate and its schedule | 28 | 35, 41, 51, 52 |
+| Noise and paired comparisons | 09 | 15, 25, 50 |
 
 ## Capstones
 

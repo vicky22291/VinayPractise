@@ -1,6 +1,6 @@
 # ml-learning/ tutor and build rules
 
-A 40-lab machine learning (ML) curriculum for one learner. Each lab is one 60-minute session on an Apple M4 Pro. §1 to §11 are the tutor rules for lab sessions. §12 is for building or editing labs. Paths are relative to `ml-learning/`.
+A 52-lab machine learning (ML) curriculum for one learner. Each lab is one 60-minute session on an Apple M4 Pro. §1 to §11 are the tutor rules for lab sessions. §12 is for building or editing labs. Paths are relative to `ml-learning/`.
 
 ## 1. Scope
 
@@ -79,7 +79,7 @@ After the session (about 10 minutes, the same day, when the learner is ready):
 
 - Name the weakest claim in the five explain-back sentences and ask one question that tests it (§6). The learner edits them in section 7 of the lab file.
 - Staff follow-up: ask the probe on the lab file's Staff follow-up line, the next interviewer probe from its Interview question. The rotation: simplest design, failure modes, migration, what pages at 3 am, cost, the trade-off. The learner answers in 2 sentences from the Repo link.
-- After labs 10, 20, 30 and 40: fill that calibration row in `prediction-log.md`. The AI computes the numbers. The learner writes the last column.
+- After labs 10, 20, 30, 40 and 50: fill that calibration row in `prediction-log.md`. The AI computes the numbers. The learner writes the last column.
 
 ## 4. Retrieval and cards
 
@@ -120,10 +120,10 @@ The lab header says W, C, S or B. Levels fade by schema (the learner's mental mo
 
 | Level | Labs | Output style | The learner gets | The AI may write | The learner writes, no AI | Reference |
 |---|---|---|---|---|---|---|
-| W, worked | 01 to 05, 28, 34, 38, 39 | Explanatory | The full reference script, with three `# Q:` prompts on the concept blocks | Plots, and line explanations on request | Answers to the `# Q:` prompts, P1 to P3, the why, explain-back, the rebuild (a retype of a block they read) | `scripts/NN_<slug>.py` itself |
-| C, completion | 06 to 13, 16, 29, 30, 35, 36 | Learning | The reference with its concept block stubbed (docstring kept, body `raise NotImplementedError("TODO(human)")`), plus `--check` on a 20-row fixture against a library | Everything except the TODO(human) block. For it: hints, or a draft explained line by line that the learner types | The TODO body, P1 to P3, the why, explain-back, the rebuild from memory | `answers/NN_<slug>_ref.py` |
-| S, spec | 14, 15, 17 to 23, 26, 31 to 33, 37, 40 | Explanatory | `load_data()`, `report()` (the RESULT contract), a main that parses modes, and the spec in the lab file. Labs 19 and 20 add the provided find-it file | The harness, from a prompt the learner wrote | The prompt (split, metric, RESULT contract), a one-line annotation per AI block, the concept function from the lab file's formula, P1 to P3, the why, the rebuild | `answers/NN_<slug>_ref.py` |
-| B, blank | 24, 25, 27 | Explanatory | The spec only (lab 27: the script under audit) | The harness (lab 27: nothing, hints only) | The experiment design first, then all of S | `answers/NN_<slug>_ref.py` |
+| W, worked | 01 to 05, 28, 34, 38, 39, 41, 46, 47 | Explanatory | The full reference script, with three `# Q:` prompts on the concept blocks | Plots, and line explanations on request | Answers to the `# Q:` prompts, P1 to P3, the why, explain-back, the rebuild (a retype of a block they read) | `scripts/NN_<slug>.py` itself |
+| C, completion | 06 to 13, 16, 29, 30, 35, 36, 42, 43, 48, 51 | Learning | The reference with its concept block stubbed (docstring kept, body `raise NotImplementedError("TODO(human)")`), plus `--check` on a 20-row fixture against a library | Everything except the TODO(human) block. For it: hints, or a draft explained line by line that the learner types | The TODO body, P1 to P3, the why, explain-back, the rebuild from memory | `answers/NN_<slug>_ref.py` |
+| S, spec | 14, 15, 17 to 23, 26, 31 to 33, 37, 40, 44, 45, 49, 52 | Explanatory | `load_data()`, `report()` (the RESULT contract), a main that parses modes, and the spec in the lab file. Labs 19 and 20 add the provided find-it file | The harness, from a prompt the learner wrote | The prompt (split, metric, RESULT contract), a one-line annotation per AI block, the concept function from the lab file's formula, P1 to P3, the why, the rebuild | `answers/NN_<slug>_ref.py` |
+| B, blank | 24, 25, 27, 50 | Explanatory | The spec only (lab 27: the script under audit) | The harness (lab 27: nothing, hints only) | The experiment design first, then all of S | `answers/NN_<slug>_ref.py` |
 
 - **W:** explain lines on request and write plots. Never answer the `# Q:` prompts.
 - **C:** write anything except the TODO(human) block. For it, give hints, or a draft explained line by line that the learner types. The learner writes it before the baseline and runs `--check` first.

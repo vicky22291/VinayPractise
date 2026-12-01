@@ -24,7 +24,7 @@ After these 4 sessions I can:
 | D3 | [Off-policy evaluation](session-3-off-policy-evaluation.md) | IPS, self-normalised IPS, the direct method and doubly robust on 200 logs at epsilon 0.1 | Epsilon 0.01, 0.05 and 0.3, then a positivity hole | 55 | todo |
 | D4 | [Ranking stage and mock](session-4-ranking-stage-and-mock.md) | Exploration cost among 20 candidates, a 4-arm A/B test vs a bandit, the spread of impressions | None: the 45-minute mock | 56 | todo |
 
-labkit takes a number. A to C use 41 to 52, so D1 to D4 use 53 to 56, each with its own `~/ml-data/runs/labNN/`. D2 to D4 read what D1 saved, so run D1's `--download`, then its `--baseline` and `--change` at seed 0, first.
+labkit takes a number. A to C use 101 to 112, so D1 to D4 use 113 to 116, each with its own `~/ml-data/runs/labNN/`. D2 to D4 read what D1 saved, so run D1's `--download`, then its `--baseline` and `--change` at seed 0, first.
 
 ```mermaid
 %% Capstone D: MovieLens 100K split once per user into W and H. W fits the synthetic world, H fits every policy-side model, and no model reads W. Red: the synthetic world, which every later number is measured against.

@@ -1,0 +1,67 @@
+$ python ../answers/43_gmm_em_and_pca_ref.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+NOTHING to fetch: the clusters are synthetic, drawn at run time from the constants at the top
+
+$ python ../answers/43_gmm_em_and_pca_ref.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE P1.kmeans_ari ok
+SMOKE baseline.pc1_share_centered ok
+SMOKE baseline.pc1_share_uncentered ok
+SMOKE baseline.pc1_angle_centered_vs_uncentered ok
+SMOKE baseline.pc1_uncentered_angle_to_mean ok
+SMOKE baseline.pc1_vs_sklearn_pca ok
+SMOKE P2.em_ari ok
+SMOKE P2.ari_change ok
+SMOKE change.em_iterations ok
+SMOKE change.loglik_first_10 ok
+SMOKE change.loglik_final ok
+SMOKE change.loglik_decreases ok
+SMOKE change.weights ok
+SMOKE change.sklearn_gmm_ari ok
+SMOKE break.kmeans_start_em_ari ok
+SMOKE break.em_iterations ok
+SMOKE break.max_mean_distance ok
+SMOKE break.ari ok
+SMOKE break.loglik_final ok
+SMOKE break.one_gaussian_loglik ok
+SMOKE P3.outcome ok
+
+$ python ../answers/43_gmm_em_and_pca_ref.py --check
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+check: PASS
+
+$ python ../answers/43_gmm_em_and_pca_ref.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P1.kmeans_ari=0.221789 points=1200 seed=0
+RESULT baseline.pc1_share_centered=0.950182 unit=fraction seed=0
+RESULT baseline.pc1_share_uncentered=0.994863 unit=fraction seed=0
+RESULT baseline.pc1_angle_centered_vs_uncentered=87.0537 unit=degrees seed=0
+RESULT baseline.pc1_uncentered_angle_to_mean=0.0144303 unit=degrees seed=0
+RESULT baseline.pc1_vs_sklearn_pca=6.72795e-14 seed=0
+
+$ python ../answers/43_gmm_em_and_pca_ref.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.em_ari=1 seed=0
+RESULT P2.ari_change=0.778211 seed=0
+RESULT change.em_iterations=21 unit=iterations seed=0
+RESULT change.loglik_first_10=-2.9533,-2.9272,-2.9188,-2.9145,-2.9114,-2.9086,-2.9050,-2.8994,-2.8877,-2.8556 unit=nats seed=0
+RESULT change.loglik_final=-2.25118 unit=nats seed=0
+RESULT change.loglik_decreases=0 seed=0
+RESULT change.weights=0.583,0.292,0.125 seed=0
+RESULT change.sklearn_gmm_ari=1 seed=0
+
+$ python ../answers/43_gmm_em_and_pca_ref.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.kmeans_start_em_ari=1 seed=0
+RESULT break.em_iterations=2 unit=iterations seed=0
+RESULT break.max_mean_distance=0 seed=0
+RESULT break.ari=0 seed=0
+RESULT break.loglik_final=-3.78244 unit=nats seed=0
+RESULT break.one_gaussian_loglik=-3.78244 unit=nats seed=0
+RESULT P3.outcome=identical seed=0

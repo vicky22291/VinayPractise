@@ -1,0 +1,40 @@
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.alpha_bar_T=2.03901e-05 seed=0
+RESULT baseline.params=35714 seed=0
+RESULT baseline.final_loss=0.218494 unit=mse last=500 seed=0
+RESULT baseline.train_seconds=63.243 unit=s steps=10000 seed=0
+RESULT P1.near_frac=0.9598 unit=fraction n=5000 seed=0
+RESULT baseline.modes_hit=8 of=8 seed=0
+RESULT baseline.within_mode_std=0.0909945 seed=0
+RESULT baseline.mmd=0.00597189 seed=0
+RESULT baseline.true_near_frac=0.9914 unit=fraction seed=0
+RESULT baseline.true_within_mode_std=0.0972087 seed=0
+RESULT baseline.true_mmd=-0.000538578 seed=0
+
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.near_frac_10_steps=0.74 unit=fraction n=5000 seed=0
+RESULT change.modes_hit=8 of=8 seed=0
+RESULT change.within_mode_std=0.078828 seed=0
+RESULT change.mmd=0.0292059 seed=0
+RESULT P2.change_points=-21.98 unit=points seed=0
+RESULT change.near_frac_50_steps=0.9432 unit=fraction seed=0
+RESULT change.near_frac_20_steps=0.883 unit=fraction seed=0
+RESULT change.near_frac_5_steps=0.2626 unit=fraction seed=0
+RESULT change.ddim_near_frac_10_steps=0.721 unit=fraction seed=0
+
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.noise_near_frac=0.052 unit=fraction seed=0
+RESULT break.alpha_bar_T=0.99 seed=0
+RESULT break.final_loss=0.789916 unit=mse last=500 seed=0
+RESULT P3.near_frac=0.1712 unit=fraction n=5000 seed=0
+RESULT break.modes_hit=8 of=8 seed=0
+RESULT break.within_mode_std=0.149067 seed=0
+RESULT break.mmd=0.142301 seed=0
+RESULT break.mean_radius=1.54392 seed=0
+RESULT P3.outcome=most_miss seed=0
+RESULT break.div100_alpha_bar_T=0.904324 seed=0
+RESULT break.div100_near_frac=0.9594 unit=fraction seed=0
+RESULT break.div100_modes_hit=8 of=8 seed=0

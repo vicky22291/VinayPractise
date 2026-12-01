@@ -1,0 +1,444 @@
+{
+ "lab": 49,
+ "slug": "49-ppo-clipping",
+ "level": "S",
+ "lane": "light",
+ "reference": "answers/49_ppo_clipping_ref.py",
+ "script_sha256": "437730f867685f5191f7530fd0bf04ee4fd2884de76abdadc075c204a8f86dc5",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2; heavy labs: the baseline spread applies to every step",
+ "runs": [
+  {
+   "mode": "download",
+   "seed": 0,
+   "wall_s": 5.6,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 205.9,
+   "cpu_s": 1.7,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "smoke",
+   "seed": 0,
+   "wall_s": 13.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 286.7,
+   "cpu_s": 3.5,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 140.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 292.6,
+   "cpu_s": 73.9,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 110.0,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 295.2,
+   "cpu_s": 104.1,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 144.6,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 277.8,
+   "cpu_s": 105.2,
+   "n_result": 8,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 155.8,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 291.9,
+   "cpu_s": 77.0,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 113.2,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 292.8,
+   "cpu_s": 105.0,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 143.9,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 277.9,
+   "cpu_s": 104.5,
+   "n_result": 8,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 155.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 291.3,
+   "cpu_s": 76.1,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 113.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 295.8,
+   "cpu_s": 104.9,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 146.2,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 278.2,
+   "cpu_s": 106.2,
+   "n_result": 8,
+   "stale": false
+  }
+ ],
+ "values": {
+  "baseline.untrained_return": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 21.9688,
+    "1": 21.668,
+    "2": 20.1094
+   },
+   "unit": "steps",
+   "value": 21.9688,
+   "spread": 1.8594
+  },
+  "P1.last50_return": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 470.38,
+    "1": 474.86,
+    "2": 472.723
+   },
+   "unit": "steps",
+   "value": 470.38,
+   "spread": 4.48
+  },
+  "baseline.run_sd": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 21.5445,
+    "1": 15.906,
+    "2": 17.4638
+   },
+   "unit": "steps",
+   "value": 21.5445,
+   "spread": 5.6385
+  },
+  "baseline.mean_kl": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00691031,
+    "1": 0.00704106,
+    "2": 0.00686676
+   },
+   "unit": "nats",
+   "value": 0.00691031,
+   "spread": 0.000174
+  },
+  "baseline.clip_frac": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0846103,
+    "1": 0.0866049,
+    "2": 0.0833536
+   },
+   "unit": "fraction",
+   "value": 0.0846103,
+   "spread": 0.003251
+  },
+  "baseline.updates": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 27.5938,
+    "1": 28.5625,
+    "2": 27.625
+   },
+   "unit": null,
+   "value": 27.5938,
+   "spread": 0.9687
+  },
+  "baseline.seconds": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 134.201,
+    "1": 150.504,
+    "2": 150.062
+   },
+   "unit": "s",
+   "value": 134.201,
+   "spread": 16.303
+  },
+  "P2.last50_return": {
+   "mode": "change",
+   "by_seed": {
+    "0": 360.657,
+    "1": 350.97,
+    "2": 361.454
+   },
+   "unit": "steps",
+   "value": 360.657,
+   "spread": 10.484
+  },
+  "change.run_sd": {
+   "mode": "change",
+   "by_seed": {
+    "0": 93.2851,
+    "1": 90.2253,
+    "2": 92.0974
+   },
+   "unit": "steps",
+   "value": 93.2851,
+   "spread": 3.0598
+  },
+  "change.mean_kl": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.373402,
+    "1": 0.361811,
+    "2": 0.361141
+   },
+   "unit": "nats",
+   "value": 0.373402,
+   "spread": 0.012261
+  },
+  "change.clip_frac": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.563809,
+    "1": 0.535216,
+    "2": 0.53074
+   },
+   "unit": "fraction",
+   "value": 0.563809,
+   "spread": 0.033069
+  },
+  "change.updates": {
+   "mode": "change",
+   "by_seed": {
+    "0": 32.2812,
+    "1": 32.4688,
+    "2": 34.9062
+   },
+   "unit": null,
+   "value": 32.2812,
+   "spread": 2.625
+  },
+  "P2.return_change": {
+   "mode": "change",
+   "by_seed": {
+    "0": -109.723,
+    "1": -123.89,
+    "2": -111.269
+   },
+   "unit": "steps",
+   "value": -109.723,
+   "spread": 14.167
+  },
+  "change.kl_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 54.0356,
+    "1": 51.3859,
+    "2": 52.5926
+   },
+   "unit": "x",
+   "value": 54.0356,
+   "spread": 2.6497
+  },
+  "change.grpo_last50_return": {
+   "mode": "change",
+   "by_seed": {
+    "0": 197.831,
+    "1": 171.109,
+    "2": 232.192
+   },
+   "unit": "steps",
+   "value": 197.831,
+   "spread": 61.083
+  },
+  "change.grpo_run_sd": {
+   "mode": "change",
+   "by_seed": {
+    "0": 122.976,
+    "1": 135.376,
+    "2": 165.956
+   },
+   "unit": "steps",
+   "value": 122.976,
+   "spread": 42.98
+  },
+  "change.grpo_mean_kl": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.00623483,
+    "1": 0.00639895,
+    "2": 0.00637695
+   },
+   "unit": "nats",
+   "value": 0.00623483,
+   "spread": 0.000164
+  },
+  "change.seconds": {
+   "mode": "change",
+   "by_seed": {
+    "0": 108.396,
+    "1": 110.161,
+    "2": 109.942
+   },
+   "unit": "s",
+   "value": 108.396,
+   "spread": 1.765
+  },
+  "break.untrained_return": {
+   "mode": "break",
+   "by_seed": {
+    "0": 21.9688,
+    "1": 21.668,
+    "2": 20.1094
+   },
+   "unit": "steps",
+   "value": 21.9688,
+   "spread": 1.8594
+  },
+  "P3.last50_return": {
+   "mode": "break",
+   "by_seed": {
+    "0": 21.7925,
+    "1": 22.0712,
+    "2": 21.8519
+   },
+   "unit": "steps",
+   "value": 21.7925,
+   "spread": 0.2787
+  },
+  "break.run_sd": {
+   "mode": "break",
+   "by_seed": {
+    "0": 2.443,
+    "1": 3.5644,
+    "2": 3.55245
+   },
+   "unit": "steps",
+   "value": 2.443,
+   "spread": 1.1214
+  },
+  "break.mean_kl": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": "nats",
+   "value": 0,
+   "spread": 0
+  },
+  "break.clip_frac": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": "fraction",
+   "value": 0,
+   "spread": 0
+  },
+  "break.updates": {
+   "mode": "break",
+   "by_seed": {
+    "0": 293.281,
+    "1": 289.781,
+    "2": 297.969
+   },
+   "unit": null,
+   "value": 293.281,
+   "spread": 8.188
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "near_untrained",
+    "1": "near_untrained",
+    "2": "near_untrained"
+   },
+   "unit": null,
+   "value": "near_untrained",
+   "spread": 0
+  },
+  "break.seconds": {
+   "mode": "break",
+   "by_seed": {
+    "0": 140.896,
+    "1": 139.058,
+    "2": 142.071
+   },
+   "unit": "s",
+   "value": 140.896,
+   "spread": 3.013
+  }
+ },
+ "effects": {
+  "P1.last50_return:P2.last50_return": {
+   "effect": 109.723,
+   "seeds": {
+    "0": 109.723,
+    "1": 123.89,
+    "2": 111.269
+   },
+   "spread": 10.484,
+   "ok": true
+  },
+  "change.mean_kl:baseline.mean_kl": {
+   "effect": 0.366492,
+   "seeds": {
+    "0": 0.366492,
+    "1": 0.35477,
+    "2": 0.354274
+   },
+   "spread": 0.012261,
+   "ok": true
+  },
+  "P1.last50_return:P3.last50_return": {
+   "effect": 448.5875,
+   "seeds": {
+    "0": 448.5875,
+    "1": 452.7888,
+    "2": 450.8711
+   },
+   "spread": 4.48,
+   "ok": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Mean of 32 runs per seed, 50,000 environment steps each. Adam 0.003 (at 0.001 the no-clip gap was not clear in an 8-run test). GRPO is record only in --change, with a wide seed spread. P3 detaches the new log-prob, with five bands checked in the lab file's order. Values were identical across two full reference runs; runs record wall and CPU seconds."
+}

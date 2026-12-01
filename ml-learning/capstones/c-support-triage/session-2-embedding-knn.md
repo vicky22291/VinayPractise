@@ -58,7 +58,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The timing rule, and what counts as the index build.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the script with `labkit.start(lab=50)`. Annotate each AI block with one line before the first run.
+The AI then writes the script with `labkit.start(lab=110)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/c2_embedding_knn.py --smoke

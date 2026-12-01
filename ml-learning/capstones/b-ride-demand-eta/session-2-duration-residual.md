@@ -61,7 +61,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The metric and its interval.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the script with `labkit.start(lab=46)`. Annotate each AI block with one line before the first run.
+The AI then writes the script with `labkit.start(lab=106)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/b2_duration_residual.py --smoke

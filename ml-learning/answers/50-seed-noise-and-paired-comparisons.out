@@ -1,0 +1,29 @@
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P1.loss_std=0.00408872 unit=nats n=8 seed=0
+RESULT baseline.loss_mean=0.538952 unit=nats seed=0
+RESULT baseline.acc_std=0.25967 unit=points n=8 seed=0
+RESULT baseline.acc_mean=80.97 unit=percent seed=0
+RESULT baseline.loss_std_init_only=0.00320488 unit=nats seed=0
+RESULT baseline.loss_std_order_only=0.00125082 unit=nats seed=0
+RESULT baseline.sec_per_run=0.207266 unit=s device=cpu n=8 stat=mean seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.std_ratio=6.69762 n=48 seed=0
+RESULT change.paired_diff_mean=-0.0169401 unit=nats seed=0
+RESULT change.paired_diff_std=0.000966173 unit=nats seed=0
+RESULT change.unpaired_diff_std=0.00647106 unit=nats seed=0
+RESULT change.paired_t=-121.473 seed=0
+RESULT change.paired_p=2.26722e-60 seed=0
+RESULT change.welch_p=2.60034e-32 seed=0
+RESULT change.acc_paired_diff_mean=0.534375 unit=points seed=0
+RESULT change.acc_std_ratio=3.31697 seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P3.wrong_unpaired=0.27 unit=fraction n=100 seed=0
+RESULT break.wrong_paired=0 unit=fraction n=100 seed=0
+RESULT break.true_diff=-0.00377905 unit=nats held_out=100 seed=0
+RESULT break.true_diff_se=4.26228e-05 unit=nats seed=0
+RESULT break.aa_gap_p95=0.0120725 unit=nats seed=0
+RESULT break.acc_wrong_unpaired=0.42 unit=fraction seed=0
+RESULT break.acc_true_diff=0.1068 unit=points seed=0

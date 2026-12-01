@@ -77,7 +77,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The stream, the three policies, and both metrics with their checkpoints.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit. Each mode prints only its own rows.
 
-Then write `cumulative_regret(p, users, picks, best)` yourself, no AI (about 2 min), from the Cumulative regret term: one running sum, one value per visit. The AI then writes `--baseline` and `--change` from your prompt, with `labkit.start(lab=53)`. Annotate each AI block with one line before the first run.
+Then write `cumulative_regret(p, users, picks, best)` yourself, no AI (about 2 min), from the Cumulative regret term: one running sum, one value per visit. The AI then writes `--baseline` and `--change` from your prompt, with `labkit.start(lab=113)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/d1_framing_and_simulated_user.py --smoke

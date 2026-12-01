@@ -1,0 +1,455 @@
+{
+ "lab": "50",
+ "slug": "seed-noise-and-paired-comparisons",
+ "level": "B",
+ "lane": "light",
+ "reference": "answers/50_seed_noise_and_paired_comparisons_ref.py",
+ "script_sha256": "0ca949e4e32eb45797ae10dd32620b089befbbac1ee2f921826d816eeb5e9df9",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2 (light lane: every step at every seed)",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 18.61
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 20.0
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 20.09
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 20.43
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 43.18
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 18.09
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 103.5
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 110.66
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 58.82
+  }
+ ],
+ "values": {
+  "P1.loss_std": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00408872,
+    "1": 0.00321761,
+    "2": 0.00283176
+   },
+   "unit": "nats",
+   "spread": 0.0012569599999999997
+  },
+  "baseline.loss_mean": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.538952,
+    "1": 0.536836,
+    "2": 0.537791
+   },
+   "unit": "nats",
+   "spread": 0.0021160000000000068
+  },
+  "baseline.acc_std": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.25967,
+    "1": 0.241602,
+    "2": 0.13753
+   },
+   "unit": "points",
+   "spread": 0.12214
+  },
+  "baseline.acc_mean": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 80.97,
+    "1": 80.83,
+    "2": 80.91
+   },
+   "unit": "percent",
+   "spread": 0.14000000000000057
+  },
+  "baseline.loss_std_init_only": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00320488,
+    "1": 0.00304661,
+    "2": 0.00366869
+   },
+   "unit": "nats",
+   "spread": 0.0006220800000000001
+  },
+  "baseline.loss_std_order_only": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00125082,
+    "1": 0.000945916,
+    "2": 0.00149391
+   },
+   "unit": "nats",
+   "spread": 0.000547994
+  },
+  "baseline.sec_per_run": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.207266,
+    "1": 0.302393,
+    "2": 0.355133
+   },
+   "unit": "s",
+   "spread": 0.14786699999999997
+  },
+  "P2.std_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 6.69762,
+    "1": 6.21975,
+    "2": 5.58802
+   },
+   "unit": "",
+   "spread": 1.1095999999999995
+  },
+  "change.paired_diff_mean": {
+   "mode": "change",
+   "by_seed": {
+    "0": -0.0169401,
+    "1": -0.0168927,
+    "2": -0.0169028
+   },
+   "unit": "nats",
+   "spread": 4.7399999999999526e-05
+  },
+  "change.paired_diff_std": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.000966173,
+    "1": 0.000901494,
+    "2": 0.000879076
+   },
+   "unit": "nats",
+   "spread": 8.709699999999996e-05
+  },
+  "change.unpaired_diff_std": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.00647106,
+    "1": 0.00560707,
+    "2": 0.00491229
+   },
+   "unit": "nats",
+   "spread": 0.0015587700000000001
+  },
+  "change.paired_t": {
+   "mode": "change",
+   "by_seed": {
+    "0": -121.473,
+    "1": -129.824,
+    "2": -133.215
+   },
+   "unit": "",
+   "spread": 11.742000000000004
+  },
+  "change.paired_p": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.26722e-60,
+    "1": 1.00532e-61,
+    "2": 3.00227e-62
+   },
+   "unit": "",
+   "spread": 2.2371973e-60
+  },
+  "change.welch_p": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.60034e-32,
+    "1": 3.70918e-37,
+    "2": 3.51309e-40
+   },
+   "unit": "",
+   "spread": 2.6003399648691e-32
+  },
+  "change.acc_paired_diff_mean": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.534375,
+    "1": 0.524375,
+    "2": 0.547917
+   },
+   "unit": "points",
+   "spread": 0.023541999999999952
+  },
+  "change.acc_std_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 3.31697,
+    "1": 2.7338,
+    "2": 2.41094
+   },
+   "unit": "",
+   "spread": 0.9060299999999999
+  },
+  "P3.wrong_unpaired": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.27,
+    "1": 0.24,
+    "2": 0.3
+   },
+   "unit": "fraction",
+   "spread": 0.06
+  },
+  "break.wrong_paired": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "unit": "fraction",
+   "spread": 0.0
+  },
+  "break.true_diff": {
+   "mode": "break",
+   "by_seed": {
+    "0": -0.00377905,
+    "1": -0.00384658,
+    "2": -0.00384918
+   },
+   "unit": "nats",
+   "spread": 7.012999999999985e-05
+  },
+  "break.true_diff_se": {
+   "mode": "break",
+   "by_seed": {
+    "0": 4.26228e-05,
+    "1": 4.27439e-05,
+    "2": 4.0194e-05
+   },
+   "unit": "nats",
+   "spread": 2.5499000000000008e-06
+  },
+  "break.aa_gap_p95": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.0120725,
+    "1": 0.0110542,
+    "2": 0.0110202
+   },
+   "unit": "nats",
+   "spread": 0.001052299999999999
+  },
+  "break.acc_wrong_unpaired": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.42,
+    "1": 0.36,
+    "2": 0.4
+   },
+   "unit": "fraction",
+   "spread": 0.06
+  },
+  "break.acc_true_diff": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.1068,
+    "1": 0.1357,
+    "2": 0.1316
+   },
+   "unit": "points",
+   "spread": 0.02889999999999998
+  }
+ },
+ "effects": {
+  "P2.std_ratio:1": {
+   "what": "pairing shrinks the std of B minus A",
+   "kind": "taught",
+   "effect": 5.168463333333333,
+   "seeds": [
+    5.69762,
+    5.21975,
+    4.58802
+   ],
+   "spread": 1.1095999999999995,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "change.paired_diff_mean:0": {
+   "what": "B (lr x 1.25) is a real change",
+   "kind": "taught",
+   "effect": -0.016911866666666667,
+   "seeds": [
+    -0.0169401,
+    -0.0168927,
+    -0.0169028
+   ],
+   "spread": 4.7399999999999526e-05,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P3.wrong_unpaired:0": {
+   "what": "one-run unpaired verdicts are often wrong",
+   "kind": "taught",
+   "effect": 0.27,
+   "seeds": [
+    0.27,
+    0.24,
+    0.3
+   ],
+   "spread": 0.06,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P3.wrong_unpaired:break.wrong_paired": {
+   "what": "pairing cuts wrong verdicts",
+   "kind": "taught",
+   "effect": 0.27,
+   "seeds": [
+    0.27,
+    0.24,
+    0.3
+   ],
+   "spread": 0.06,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "break.true_diff:0": {
+   "what": "C (lr x 1.05) is a real, tiny change",
+   "kind": "taught",
+   "effect": -0.003824936666666667,
+   "seeds": [
+    -0.00377905,
+    -0.00384658,
+    -0.00384918
+   ],
+   "spread": 7.012999999999985e-05,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "baseline.loss_std_init_only:baseline.loss_std_order_only": {
+   "what": "init-only spread against order-only spread",
+   "kind": "record",
+   "effect": 0.0020765113333333332,
+   "seeds": [
+    0.0019540599999999997,
+    0.002100694,
+    0.0021747800000000003
+   ],
+   "spread": 0.00022072000000000064,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "change.acc_std_ratio:1": {
+   "what": "pairing on accuracy",
+   "kind": "record",
+   "effect": 1.82057,
+   "seeds": [
+    2.31697,
+    1.7338,
+    1.41094
+   ],
+   "spread": 0.9060299999999999,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P2.std_ratio:change.acc_std_ratio": {
+   "what": "loss pairs better than accuracy",
+   "kind": "record",
+   "effect": 3.3478933333333334,
+   "seeds": [
+    3.3806499999999997,
+    3.4859500000000003,
+    3.17708
+   ],
+   "spread": 0.3088700000000002,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Scratch prototypes before the reference config (16 to 48 pairs, seeds 0 to 2 of the prototype, not reference runs): SGD momentum 0.9, constant lr 0.05, 2 epochs: accuracy std about 1.7 points, paired-over-unpaired ratios 0.65 to 1.78 on accuracy. Linear decay to 0, momentum 0.9: accuracy std about 0.23 points, ratios 0.72 to 2.03. Plain SGD lr 0.05 with linear decay, B = lr x 1.25: 16 pairs gave accuracy ratios 3.14, 3.07, 1.44 and loss ratios 4.23, 9.80, 5.26; 48 pairs gave accuracy ratios 3.03, 2.76, 1.82 and loss ratios 5.64, 6.56, 5.82. Chosen: test loss as the metric, 48 pairs, 100 comparisons.",
+ "derived": {
+  "rho_paired": {
+   "what": "correlation of paired runs implied by the ratio: 1 - 1 / ratio^2",
+   "by_seed": {
+    "0": 0.9777074888284121,
+    "1": 0.9741503812331664,
+    "2": 0.9679753718008354
+   }
+  },
+  "runs_per_paired_run": {
+   "what": "unpaired runs that match one paired run's information: ratio^2",
+   "by_seed": {
+    "0": 44.858113664399994,
+    "1": 38.6852900625,
+    "2": 31.2259675204
+   }
+  },
+  "wrong_share_model": {
+   "what": "Phi(-|true diff| / unpaired std of a difference from the change step)",
+   "by_seed": {
+    "0": 0.2796127053530804,
+    "1": 0.24634924519239756,
+    "2": 0.2166428313951296
+   }
+  },
+  "wrong_share_se": {
+   "what": "binomial standard error of the P3 share",
+   "by_seed": {
+    "0": 0.044395945760846225,
+    "1": 0.04270831300812525,
+    "2": 0.0458257569495584
+   }
+  },
+  "aa_gap_over_true": {
+   "what": "95th-percentile A/A gap over the true gain",
+   "by_seed": {
+    "0": 3.1945859409110757,
+    "1": 2.873773585886684,
+    "2": 2.862999392078313
+   }
+  },
+  "true_diff_over_p1_std": {
+   "what": "C's true gain over P1's std",
+   "by_seed": {
+    "0": 0.9242623608366433,
+    "1": 1.1954773884964305,
+    "2": 1.3592889227900669
+   }
+  },
+  "change_in_unpaired_stds": {
+   "what": "B's gain in unpaired stds",
+   "by_seed": {
+    "0": 2.6178245913343408,
+    "1": 3.0127499745856574,
+    "2": 3.440920629685951
+   }
+  }
+ }
+}

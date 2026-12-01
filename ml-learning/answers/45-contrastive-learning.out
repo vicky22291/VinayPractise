@@ -1,0 +1,39 @@
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT P1.probe_acc=0.8509 unit=fraction n_probe=10000 seed=0
+RESULT baseline.recall1_z=0.7487 unit=fraction seed=0
+RESULT baseline.recall1_h=0.7961 unit=fraction seed=0
+RESULT baseline.final_loss=4.56769 seed=0
+RESULT baseline.pos_cos=0.93757 seed=0
+RESULT baseline.neg_cos=0.0263374 seed=0
+RESULT baseline.train_seconds=52.7096 unit=s device=mps seed=0
+RESULT baseline.random_probe_acc=0.8219 unit=fraction seed=0
+RESULT baseline.random_recall1_h=0.7456 unit=fraction seed=0
+RESULT baseline.pixels_probe_acc=0.8018 unit=fraction seed=0
+RESULT baseline.pixels_recall1=0.8155 unit=fraction seed=0
+
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT change.recall1_h=0.7995 unit=fraction seed=0
+RESULT change.final_loss=1.42199 seed=0
+RESULT change.pos_cos=0.82737 seed=0
+RESULT change.neg_cos=0.0439834 seed=0
+RESULT change.train_seconds=51.7653 unit=s device=mps seed=0
+RESULT P2.recall1_z=0.7852 unit=fraction seed=0
+RESULT P2.probe_acc=0.8476 unit=fraction n_probe=10000 seed=0
+RESULT P2.recall1_z_change_points=3.65 unit=points seed=0
+RESULT P2.probe_change_points=-0.33 unit=points seed=0
+
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT break.recall1_z=0.6754 unit=fraction seed=0
+RESULT P3.recall1_h=0.7063 unit=fraction seed=0
+RESULT break.probe_acc=0.8161 unit=fraction n_probe=10000 seed=0
+RESULT break.final_loss=4.29479 seed=0
+RESULT break.pos_cos=0.463104 seed=0
+RESULT break.neg_cos=0.150561 seed=0
+RESULT break.train_seconds=55.0623 unit=s device=mps seed=0
+RESULT break.random_probe_acc=0.8219 unit=fraction seed=0
+RESULT break.random_recall1_h=0.7456 unit=fraction seed=0
+RESULT P3.recall1_h_change_points=-8.98 unit=points seed=0
+RESULT P3.outcome=no_better_than_random_init seed=0

@@ -1,0 +1,84 @@
+$ python scripts/47_mdps_and_value_iteration.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+NOTHING to fetch: the cliff world is synthetic, built at run time from the constants at the top
+$ python scripts/47_mdps_and_value_iteration.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.det_sweeps ok
+SMOKE baseline.det_route_gap ok
+SMOKE P1.sweeps ok
+SMOKE baseline.v_start ok
+SMOKE baseline.exact_gap ok
+SMOKE baseline.route_reaches_goal ok
+SMOKE baseline.route_gap ok
+SMOKE baseline.route_moves ok
+SMOKE baseline.sim_return ok
+SMOKE baseline.sim_fall_share ok
+SMOKE baseline.sim_goal_share ok
+SMOKE baseline.sim_moves_to_goal ok
+SMOKE P2.sweeps ok
+SMOKE change.v_start ok
+SMOKE change.exact_gap ok
+SMOKE change.route_reaches_goal ok
+SMOKE change.route_gap ok
+SMOKE change.route_moves ok
+SMOKE change.sim_return ok
+SMOKE change.sim_fall_share ok
+SMOKE change.sim_goal_share ok
+SMOKE change.sim_moves_to_goal ok
+SMOKE P2.sweeps_ratio ok
+SMOKE break.sweeps ok
+SMOKE break.v_start ok
+SMOKE break.exact_gap ok
+SMOKE break.route_reaches_goal ok
+SMOKE break.sim_return ok
+SMOKE break.sim_fall_share ok
+SMOKE break.sim_goal_share ok
+SMOKE break.sim_moves_to_goal ok
+SMOKE P3.behaviour ok
+SMOKE break.gamma1_sweeps ok
+SMOKE break.gamma1_v_start ok
+$ python scripts/47_mdps_and_value_iteration.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.det_sweeps=15 unit=sweeps gamma=0.9 slip=0 seed=0
+RESULT baseline.det_route_gap=1 unit=rows slip=0 seed=0
+RESULT P1.sweeps=42 unit=sweeps gamma=0.9 seed=0
+RESULT baseline.v_start=-11.3535 gamma=0.9 seed=0
+RESULT baseline.exact_gap=1.37705e-06 seed=0
+RESULT baseline.route_reaches_goal=true seed=0
+RESULT baseline.route_gap=2 unit=rows seed=0
+RESULT baseline.route_moves=15 unit=moves seed=0
+RESULT baseline.sim_return=-11.2949 n=10000 gamma=0.9 seed=0
+RESULT baseline.sim_fall_share=0.0327 unit=fraction seed=0
+RESULT baseline.sim_goal_share=1 unit=fraction max_steps=1000 seed=0
+RESULT baseline.sim_moves_to_goal=17.1593 unit=moves seed=0
+$ python scripts/47_mdps_and_value_iteration.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.sweeps=53 unit=sweeps gamma=0.99 seed=0
+RESULT change.v_start=-19.2898 gamma=0.99 seed=0
+RESULT change.exact_gap=1.90249e-06 seed=0
+RESULT change.route_reaches_goal=true seed=0
+RESULT change.route_gap=2 unit=rows seed=0
+RESULT change.route_moves=15 unit=moves seed=0
+RESULT change.sim_return=-19.1339 n=10000 gamma=0.99 seed=0
+RESULT change.sim_fall_share=0.0327 unit=fraction seed=0
+RESULT change.sim_goal_share=1 unit=fraction max_steps=1000 seed=0
+RESULT change.sim_moves_to_goal=17.1593 unit=moves seed=0
+RESULT P2.sweeps_ratio=1.2619 unit=x seed=0
+$ python scripts/47_mdps_and_value_iteration.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.sweeps=1376 unit=sweeps gamma=0.99 seed=0
+RESULT break.v_start=97.1095 gamma=0.99 seed=0
+RESULT break.exact_gap=9.86164e-05 seed=0
+RESULT break.route_reaches_goal=false seed=0
+RESULT break.sim_return=97.1038 n=10000 gamma=0.99 seed=0
+RESULT break.sim_fall_share=0.0289 unit=fraction seed=0
+RESULT break.sim_goal_share=0 unit=fraction max_steps=1000 seed=0
+RESULT break.sim_moves_to_goal=nan unit=moves seed=0
+RESULT P3.behaviour=never_enters_goal seed=0
+RESULT break.gamma1_sweeps=none unit=sweeps cap=10000 seed=0
+RESULT break.gamma1_v_start=9995.31 sweeps=10000 seed=0

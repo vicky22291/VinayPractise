@@ -1,0 +1,522 @@
+{
+ "lab": 47,
+ "slug": "47-mdps-and-value-iteration",
+ "level": "W",
+ "lane": "light",
+ "reference": "m10-reinforcement-learning/scripts/47_mdps_and_value_iteration.py",
+ "script_sha256": "8d46991d88d5c2679b2761ee366538e64ea7d32b2bf8e320280a6b2c952c3312",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2; heavy labs: the baseline spread applies to every step",
+ "runs": [
+  {
+   "mode": "download",
+   "seed": 0,
+   "wall_s": 0.5,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 39.7,
+   "cpu_s": null,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "smoke",
+   "seed": 0,
+   "wall_s": 0.6,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 40.0,
+   "cpu_s": null,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 0.6,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 41.0,
+   "cpu_s": null,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 0.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 40.8,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 0.8,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 40.8,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 0.6,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 40.7,
+   "cpu_s": null,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 0.5,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 41.0,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 1.2,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 41.0,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 0.5,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 41.0,
+   "cpu_s": null,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 0.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 40.7,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 1.3,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 41.1,
+   "cpu_s": null,
+   "n_result": 11,
+   "stale": false
+  }
+ ],
+ "values": {
+  "baseline.det_sweeps": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 15,
+    "1": 15,
+    "2": 15
+   },
+   "unit": "sweeps",
+   "value": 15,
+   "spread": 0
+  },
+  "baseline.det_route_gap": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "rows",
+   "value": 1,
+   "spread": 0
+  },
+  "P1.sweeps": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 42,
+    "1": 42,
+    "2": 42
+   },
+   "unit": "sweeps",
+   "value": 42,
+   "spread": 0
+  },
+  "baseline.v_start": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": -11.3535,
+    "1": -11.3535,
+    "2": -11.3535
+   },
+   "unit": null,
+   "value": -11.3535,
+   "spread": 0.0
+  },
+  "baseline.exact_gap": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.37705e-06,
+    "1": 1.37705e-06,
+    "2": 1.37705e-06
+   },
+   "unit": null,
+   "value": 1.37705e-06,
+   "spread": 0.0
+  },
+  "baseline.route_reaches_goal": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "unit": null,
+   "value": true,
+   "spread": 0
+  },
+  "baseline.route_gap": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 2,
+    "1": 2,
+    "2": 2
+   },
+   "unit": "rows",
+   "value": 2,
+   "spread": 0
+  },
+  "baseline.route_moves": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 15,
+    "1": 15,
+    "2": 15
+   },
+   "unit": "moves",
+   "value": 15,
+   "spread": 0
+  },
+  "baseline.sim_return": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": -11.2949,
+    "1": -11.5159,
+    "2": -11.4249
+   },
+   "unit": null,
+   "value": -11.2949,
+   "spread": 0.221
+  },
+  "baseline.sim_fall_share": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0327,
+    "1": 0.0363,
+    "2": 0.0352
+   },
+   "unit": "fraction",
+   "value": 0.0327,
+   "spread": 0.0036
+  },
+  "baseline.sim_goal_share": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "fraction",
+   "value": 1,
+   "spread": 0
+  },
+  "baseline.sim_moves_to_goal": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 17.1593,
+    "1": 17.149,
+    "2": 17.2002
+   },
+   "unit": "moves",
+   "value": 17.1593,
+   "spread": 0.0512
+  },
+  "P2.sweeps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 53,
+    "1": 53,
+    "2": 53
+   },
+   "unit": "sweeps",
+   "value": 53,
+   "spread": 0
+  },
+  "change.v_start": {
+   "mode": "change",
+   "by_seed": {
+    "0": -19.2898,
+    "1": -19.2898,
+    "2": -19.2898
+   },
+   "unit": null,
+   "value": -19.2898,
+   "spread": 0.0
+  },
+  "change.exact_gap": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.90249e-06,
+    "1": 1.90249e-06,
+    "2": 1.90249e-06
+   },
+   "unit": null,
+   "value": 1.90249e-06,
+   "spread": 0.0
+  },
+  "change.route_reaches_goal": {
+   "mode": "change",
+   "by_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "unit": null,
+   "value": true,
+   "spread": 0
+  },
+  "change.route_gap": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2,
+    "1": 2,
+    "2": 2
+   },
+   "unit": "rows",
+   "value": 2,
+   "spread": 0
+  },
+  "change.route_moves": {
+   "mode": "change",
+   "by_seed": {
+    "0": 15,
+    "1": 15,
+    "2": 15
+   },
+   "unit": "moves",
+   "value": 15,
+   "spread": 0
+  },
+  "change.sim_return": {
+   "mode": "change",
+   "by_seed": {
+    "0": -19.1339,
+    "1": -19.4728,
+    "2": -19.3656
+   },
+   "unit": null,
+   "value": -19.1339,
+   "spread": 0.3389
+  },
+  "change.sim_fall_share": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.0327,
+    "1": 0.0363,
+    "2": 0.0352
+   },
+   "unit": "fraction",
+   "value": 0.0327,
+   "spread": 0.0036
+  },
+  "change.sim_goal_share": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "fraction",
+   "value": 1,
+   "spread": 0
+  },
+  "change.sim_moves_to_goal": {
+   "mode": "change",
+   "by_seed": {
+    "0": 17.1593,
+    "1": 17.149,
+    "2": 17.2002
+   },
+   "unit": "moves",
+   "value": 17.1593,
+   "spread": 0.0512
+  },
+  "P2.sweeps_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.2619,
+    "1": 1.2619,
+    "2": 1.2619
+   },
+   "unit": "x",
+   "value": 1.2619,
+   "spread": 0.0
+  },
+  "break.sweeps": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1376,
+    "1": 1376,
+    "2": 1376
+   },
+   "unit": "sweeps",
+   "value": 1376,
+   "spread": 0
+  },
+  "break.v_start": {
+   "mode": "break",
+   "by_seed": {
+    "0": 97.1095,
+    "1": 97.1095,
+    "2": 97.1095
+   },
+   "unit": null,
+   "value": 97.1095,
+   "spread": 0.0
+  },
+  "break.exact_gap": {
+   "mode": "break",
+   "by_seed": {
+    "0": 9.86164e-05,
+    "1": 9.86164e-05,
+    "2": 9.86164e-05
+   },
+   "unit": null,
+   "value": 9.86164e-05,
+   "spread": 0.0
+  },
+  "break.route_reaches_goal": {
+   "mode": "break",
+   "by_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "unit": null,
+   "value": false,
+   "spread": 0
+  },
+  "break.sim_return": {
+   "mode": "break",
+   "by_seed": {
+    "0": 97.1038,
+    "1": 96.9491,
+    "2": 97.0414
+   },
+   "unit": null,
+   "value": 97.1038,
+   "spread": 0.1547
+  },
+  "break.sim_fall_share": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.0289,
+    "1": 0.0311,
+    "2": 0.031
+   },
+   "unit": "fraction",
+   "value": 0.0289,
+   "spread": 0.0022
+  },
+  "break.sim_goal_share": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": "fraction",
+   "value": 0,
+   "spread": 0
+  },
+  "break.sim_moves_to_goal": {
+   "mode": "break",
+   "by_seed": {
+    "0": NaN,
+    "1": NaN,
+    "2": NaN
+   },
+   "unit": "moves",
+   "value": NaN,
+   "spread": NaN
+  },
+  "P3.behaviour": {
+   "mode": "break",
+   "by_seed": {
+    "0": "never_enters_goal",
+    "1": "never_enters_goal",
+    "2": "never_enters_goal"
+   },
+   "unit": null,
+   "value": "never_enters_goal",
+   "spread": 0
+  },
+  "break.gamma1_sweeps": {
+   "mode": "break",
+   "by_seed": {
+    "0": "none",
+    "1": "none",
+    "2": "none"
+   },
+   "unit": "sweeps",
+   "value": "none",
+   "spread": 0
+  },
+  "break.gamma1_v_start": {
+   "mode": "break",
+   "by_seed": {
+    "0": 9995.31,
+    "1": 9995.31,
+    "2": 9995.31
+   },
+   "unit": null,
+   "value": 9995.31,
+   "spread": 0.0
+  }
+ },
+ "effects": {
+  "P2.sweeps:P1.sweeps": {
+   "effect": 11,
+   "seeds": {
+    "0": 11,
+    "1": 11,
+    "2": 11
+   },
+   "spread": 0,
+   "ok": true
+  },
+  "break.sweeps:P2.sweeps": {
+   "effect": 1323,
+   "seeds": {
+    "0": 1323,
+    "1": 1323,
+    "2": 1323
+   },
+   "spread": 0,
+   "ok": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Value iteration is deterministic: seeds move only the sim_* lines, so every sweep count has spread 0. Spec deviation: slip 0.1 in every step (a no-slip world gives the same sweep count at both discounts); P3 is the +1-per-move reward loop at gamma 0.99, labelled from the greedy route with no slips (four exhaustive labels), with gamma 1 as record lines. Modes run in under 2 s."
+}

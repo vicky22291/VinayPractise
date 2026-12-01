@@ -61,7 +61,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The disputed-query rule, the draw, both orders, and how agreement and flips are counted.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the HTTP client and the report with `labkit.start(lab=51)`. Annotate each AI block with one line before the first run. `--baseline` judges the 50 in both orders with v1, 100 calls.
+The AI then writes the HTTP client and the report with `labkit.start(lab=111)`. Annotate each AI block with one line before the first run. `--baseline` judges the 50 in both orders with v1, 100 calls.
 
 ```
 $ python scripts/c3_llm_judge.py --smoke

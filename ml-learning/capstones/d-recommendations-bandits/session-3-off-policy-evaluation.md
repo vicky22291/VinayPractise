@@ -73,7 +73,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. How the 200 logs are drawn and reused across settings, the challenger's true value, and the four error measures.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-Then write `ips`, `snips`, `dm` and `dr` yourself, no AI (about 3 min), one function each from the formulas in Terms. The AI then writes the script with `labkit.start(lab=55)`, with the challenger fit once at seed 0. Annotate each AI block with one line before the first run.
+Then write `ips`, `snips`, `dm` and `dr` yourself, no AI (about 3 min), one function each from the formulas in Terms. The AI then writes the script with `labkit.start(lab=115)`, with the challenger fit once at seed 0. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/d3_off_policy_evaluation.py --smoke

@@ -1,0 +1,86 @@
+$ python scripts/41_linear_regression_three_ways.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+OPENML 537 20640 rows cached in /Users/vicky/ml-data/openml
+
+$ python scripts/41_linear_regression_three_ways.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.train_mse ok
+SMOKE baseline.test_mse ok
+SMOKE baseline.condition_number ok
+SMOKE P1.gd_steps ok
+SMOKE baseline.newton_steps_least_squares ok
+SMOKE baseline.newton_vs_closed_form ok
+SMOKE baseline.newton_steps_logistic ok
+SMOKE baseline.newton_vs_sklearn_logistic ok
+SMOKE baseline.logistic_test_acc ok
+SMOKE change.budget_steps ok
+SMOKE change.condition_number ok
+SMOKE change.closed_form_train_mse ok
+SMOKE change.closed_form_test_mse ok
+SMOKE P2.mse_ratio ok
+SMOKE change.mse_ratio_at_1000 ok
+SMOKE change.gd_steps ok
+SMOKE change.newton_steps_least_squares ok
+SMOKE change.newton_mse_ratio ok
+SMOKE change.seconds=0.0467482 unit=s device=cpu seed=0
+SMOKE break.rank_without_copy ok
+SMOKE break.rank_with_copy ok
+SMOKE break.log10_cond_xtx ok
+SMOKE break.original_coef ok
+SMOKE break.lstsq_copy_coefs ok
+SMOKE break.lstsq_test_mse_ratio ok
+SMOKE P3.outcome ok
+SMOKE break.solve_outcome ok
+SMOKE break.solve_copies_error ok
+SMOKE break.solve_copies_huge ok
+SMOKE break.solve_copies_normal ok
+SMOKE break.ridge_copy_coefs ok
+SMOKE break.ridge_test_mse_ratio ok
+
+$ python scripts/41_linear_regression_three_ways.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.train_mse=0.48274 unit=($100k)^2 seed=0
+RESULT baseline.test_mse=0.485378 unit=($100k)^2 seed=0
+RESULT baseline.condition_number=254.614 seed=0
+RESULT P1.gd_steps=90 unit=steps cap=100000 seed=0
+RESULT baseline.newton_steps_least_squares=1 unit=steps seed=0
+RESULT baseline.newton_vs_closed_form=2.88658e-15 seed=0
+RESULT baseline.newton_steps_logistic=7 unit=steps seed=0
+RESULT baseline.newton_vs_sklearn_logistic=3.1912e-06 seed=0
+RESULT baseline.logistic_test_acc=0.833818 unit=fraction seed=0
+
+$ python scripts/41_linear_regression_three_ways.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT change.budget_steps=90 unit=steps seed=0
+RESULT change.condition_number=2.62509e+11 seed=0
+RESULT change.closed_form_train_mse=0.48274 unit=($100k)^2 seed=0
+RESULT change.closed_form_test_mse=0.485378 unit=($100k)^2 seed=0
+RESULT P2.mse_ratio=5.46965 unit=x steps=90 seed=0
+RESULT change.mse_ratio_at_1000=3.86601 unit=x seed=0
+RESULT change.mse_ratio_at_10000=2.36574 unit=x seed=0
+RESULT change.mse_ratio_at_100000=2.29911 unit=x seed=0
+RESULT change.gd_steps=none unit=steps cap=100000 seed=0
+RESULT change.newton_steps_least_squares=1 unit=steps seed=0
+RESULT change.newton_mse_ratio=1 unit=x seed=0
+RESULT change.seconds=15.5274 unit=s device=cpu seed=0
+
+$ python scripts/41_linear_regression_three_ways.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.rank_without_copy=9 columns=9 seed=0
+RESULT break.rank_with_copy=9 columns=10 seed=0
+RESULT break.log10_cond_xtx=16.77 seed=0
+RESULT break.original_coef=0.767091 copied=median_income seed=0
+RESULT break.lstsq_copy_coefs=0.383545,0.383545 seed=0
+RESULT break.lstsq_test_mse_ratio=1 unit=x seed=0
+RESULT P3.outcome=split_evenly copied=median_income seed=0
+RESULT break.solve_outcome=error copied=median_income seed=0
+RESULT break.solve_copies_error=6 of=8 seed=0
+RESULT break.solve_copies_huge=1 of=8 seed=0
+RESULT break.solve_copies_normal=1 of=8 seed=0
+RESULT break.ridge_copy_coefs=0.383556,0.383556 ridge=1 seed=0
+RESULT break.ridge_test_mse_ratio=1.00002 unit=x seed=0

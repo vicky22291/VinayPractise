@@ -1,0 +1,74 @@
+$ python ../answers/42_generative_vs_discriminative_ref.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+HAVE /Users/vicky/ml-data/20newsgroups/20news-bydate.tar.gz 14.5 MB
+DATA /Users/vicky/ml-data/20newsgroups/20news-bydate-train/comp.sys.ibm.pc.hardware 590 files
+DATA /Users/vicky/ml-data/20newsgroups/20news-bydate-train/comp.sys.mac.hardware 578 files
+DATA /Users/vicky/ml-data/20newsgroups/20news-bydate-test/comp.sys.ibm.pc.hardware 392 files
+DATA /Users/vicky/ml-data/20newsgroups/20news-bydate-test/comp.sys.mac.hardware 385 files
+
+$ python ../answers/42_generative_vs_discriminative_ref.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.nb_acc ok
+SMOKE baseline.lr_acc ok
+SMOKE P1.gap_points ok
+SMOKE baseline.gap_sd_across_draws ok
+SMOKE baseline.vocab ok
+SMOKE change.nb_acc ok
+SMOKE change.lr_acc ok
+SMOKE P2.gap_points ok
+SMOKE change.vocab ok
+SMOKE change.gap_points_at_10 ok
+SMOKE change.gda_minus_lr_gauss_small ok
+SMOKE change.gda_minus_lr_gauss_large ok
+SMOKE change.gda_minus_lr_far_small ok
+SMOKE change.gda_minus_lr_far_large ok
+SMOKE break.acc_alpha1 ok
+SMOKE break.acc_alpha0 ok
+SMOKE P3.acc_change_points ok
+SMOKE break.both_classes_neg_inf ok
+SMOKE break.one_class_neg_inf ok
+SMOKE break.nan_scores ok
+SMOKE break.class0_share_of_test ok
+SMOKE P3.outcome ok
+
+$ python ../answers/42_generative_vs_discriminative_ref.py --check
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+check: PASS
+
+$ python ../answers/42_generative_vs_discriminative_ref.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.nb_acc=0.755127 unit=fraction draws=60 seed=0
+RESULT baseline.lr_acc=0.682497 unit=fraction draws=60 seed=0
+RESULT P1.gap_points=7.26298 unit=points per_class=50 draws=60 seed=0
+RESULT baseline.gap_sd_across_draws=3.28731 unit=points seed=0
+RESULT baseline.vocab=3726.75 unit=words seed=0
+
+$ python ../answers/42_generative_vs_discriminative_ref.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT change.nb_acc=0.879022 unit=fraction docs=1168 seed=0
+RESULT change.lr_acc=0.862291 unit=fraction docs=1168 seed=0
+RESULT P2.gap_points=1.6731 unit=points docs=1168 seed=0
+RESULT change.vocab=16284 unit=words seed=0
+RESULT change.gap_points_at_10=4.85199 unit=points draws=20 seed=0
+RESULT change.gap_points_at_200=4.38867 unit=points draws=20 seed=0
+RESULT change.gda_minus_lr_gauss_small=1.34228 unit=points per_class=5 draws=200 seed=0
+RESULT change.gda_minus_lr_gauss_large=0.008 unit=points per_class=2000 draws=5 seed=0
+RESULT change.gda_minus_lr_far_small=-5.2967 unit=points per_class=5 draws=200 seed=0
+RESULT change.gda_minus_lr_far_large=-4.755 unit=points per_class=2000 draws=5 seed=0
+
+$ python ../answers/42_generative_vs_discriminative_ref.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.acc_alpha1=0.879022 unit=fraction seed=0
+RESULT break.acc_alpha0=0.60103 unit=fraction seed=0
+RESULT P3.acc_change_points=-27.7992 unit=points seed=0
+RESULT break.both_classes_neg_inf=0.724582 unit=fraction seed=0
+RESULT break.one_class_neg_inf=0.247104 unit=fraction seed=0
+RESULT break.nan_scores=0 seed=0
+RESULT break.class0_share_of_test=0.504505 unit=fraction seed=0
+RESULT P3.outcome=falls seed=0

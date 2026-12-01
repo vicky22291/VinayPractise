@@ -62,7 +62,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The split, the busy-zone rule, and the metric with its interval.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes `--baseline` and `--change` with `labkit.start(lab=45)`. Annotate each AI block with one line before the first run.
+The AI then writes `--baseline` and `--change` with `labkit.start(lab=105)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/b1_zone_hour_demand.py --smoke

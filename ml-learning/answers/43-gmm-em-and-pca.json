@@ -1,0 +1,420 @@
+{
+ "lab": "43",
+ "slug": "43-gmm-em-and-pca",
+ "level": "C",
+ "lane": "light",
+ "reference": "answers/43_gmm_em_and_pca_ref.py",
+ "script_sha256": "c8eecc5cfc30c95df4f3f405180a97e246c6152ff394a64d81ac31e5bbbab25a",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "The tolerance of a value is its seed spread: max minus min over seeds 0, 1 and 2 (for a list, the largest spread of any entry; for a label, 0 when all three seeds agree). An effect A:B is the mean over the seeds of A minus B (B a value or a constant); it is ok when its size exceeds 2 x the larger spread of A and B.",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 1.43,
+   "lock": false,
+   "maxrss_mb": 191.2,
+   "n_result": 6,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 1.73,
+   "lock": false,
+   "maxrss_mb": 192.7,
+   "n_result": 8,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 1.53,
+   "lock": false,
+   "maxrss_mb": 192.0,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 1.49,
+   "lock": false,
+   "maxrss_mb": 191.2,
+   "n_result": 6,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 1.51,
+   "lock": false,
+   "maxrss_mb": 192.2,
+   "n_result": 8,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 1.48,
+   "lock": false,
+   "maxrss_mb": 192.0,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 2.05,
+   "lock": false,
+   "maxrss_mb": 192.2,
+   "n_result": 6,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 1.66,
+   "lock": false,
+   "maxrss_mb": 192.2,
+   "n_result": 8,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 1.66,
+   "lock": false,
+   "maxrss_mb": 191.9,
+   "n_result": 7,
+   "stale": false
+  }
+ ],
+ "values": {
+  "P1.kmeans_ari": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.221789,
+    "1": 0.233415,
+    "2": 0.254563
+   },
+   "unit": null,
+   "value": 0.221789,
+   "spread": 0.032774
+  },
+  "baseline.pc1_share_centered": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.950182,
+    "1": 0.948817,
+    "2": 0.948865
+   },
+   "unit": "fraction",
+   "value": 0.950182,
+   "spread": 0.001365
+  },
+  "baseline.pc1_share_uncentered": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.994863,
+    "1": 0.994831,
+    "2": 0.994843
+   },
+   "unit": "fraction",
+   "value": 0.994863,
+   "spread": 3.2e-05
+  },
+  "baseline.pc1_angle_centered_vs_uncentered": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 87.0537,
+    "1": 87.3784,
+    "2": 87.5067
+   },
+   "unit": "degrees",
+   "value": 87.0537,
+   "spread": 0.453
+  },
+  "baseline.pc1_uncentered_angle_to_mean": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0144303,
+    "1": 0.0128972,
+    "2": 0.0122384
+   },
+   "unit": "degrees",
+   "value": 0.0144303,
+   "spread": 0.0021919
+  },
+  "baseline.pc1_vs_sklearn_pca": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 6.72795e-14,
+    "1": 9.05942e-14,
+    "2": 1.63203e-14
+   },
+   "unit": null,
+   "value": 6.72795e-14,
+   "spread": 7.42739e-14
+  },
+  "P2.em_ari": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": null,
+   "value": 1,
+   "spread": 0.0
+  },
+  "P2.ari_change": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.778211,
+    "1": 0.766585,
+    "2": 0.745437
+   },
+   "unit": null,
+   "value": 0.778211,
+   "spread": 0.032774
+  },
+  "change.em_iterations": {
+   "mode": "change",
+   "by_seed": {
+    "0": 21,
+    "1": 14,
+    "2": 14
+   },
+   "unit": "iterations",
+   "value": 21,
+   "spread": 7.0
+  },
+  "change.loglik_first_10": {
+   "mode": "change",
+   "by_seed": {
+    "0": [
+     -2.9533,
+     -2.9272,
+     -2.9188,
+     -2.9145,
+     -2.9114,
+     -2.9086,
+     -2.905,
+     -2.8994,
+     -2.8877,
+     -2.8556
+    ],
+    "1": [
+     -2.9749,
+     -2.9415,
+     -2.9187,
+     -2.872,
+     -2.7427,
+     -2.6547,
+     -2.6153,
+     -2.5796,
+     -2.5431,
+     -2.4856
+    ],
+    "2": [
+     -2.9438,
+     -2.9117,
+     -2.8892,
+     -2.845,
+     -2.7233,
+     -2.6238,
+     -2.5938,
+     -2.5633,
+     -2.521,
+     -2.4403
+    ]
+   },
+   "unit": "nats",
+   "value": [
+    -2.9533,
+    -2.9272,
+    -2.9188,
+    -2.9145,
+    -2.9114,
+    -2.9086,
+    -2.905,
+    -2.8994,
+    -2.8877,
+    -2.8556
+   ],
+   "spread": 0.4153
+  },
+  "change.loglik_final": {
+   "mode": "change",
+   "by_seed": {
+    "0": -2.25118,
+    "1": -2.25816,
+    "2": -2.24644
+   },
+   "unit": "nats",
+   "value": -2.25118,
+   "spread": 0.01172
+  },
+  "change.loglik_decreases": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": null,
+   "value": 0,
+   "spread": 0.0
+  },
+  "change.weights": {
+   "mode": "change",
+   "by_seed": {
+    "0": [
+     0.583,
+     0.292,
+     0.125
+    ],
+    "1": [
+     0.583,
+     0.292,
+     0.125
+    ],
+    "2": [
+     0.583,
+     0.292,
+     0.125
+    ]
+   },
+   "unit": null,
+   "value": [
+    0.583,
+    0.292,
+    0.125
+   ],
+   "spread": 0.0
+  },
+  "change.sklearn_gmm_ari": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": null,
+   "value": 1,
+   "spread": 0.0
+  },
+  "break.kmeans_start_em_ari": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": null,
+   "value": 1,
+   "spread": 0.0
+  },
+  "break.em_iterations": {
+   "mode": "break",
+   "by_seed": {
+    "0": 2,
+    "1": 2,
+    "2": 2
+   },
+   "unit": "iterations",
+   "value": 2,
+   "spread": 0.0
+  },
+  "break.max_mean_distance": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": null,
+   "value": 0,
+   "spread": 0.0
+  },
+  "break.ari": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "unit": null,
+   "value": 0,
+   "spread": 0.0
+  },
+  "break.loglik_final": {
+   "mode": "break",
+   "by_seed": {
+    "0": -3.78244,
+    "1": -3.80243,
+    "2": -3.79917
+   },
+   "unit": "nats",
+   "value": -3.78244,
+   "spread": 0.01999
+  },
+  "break.one_gaussian_loglik": {
+   "mode": "break",
+   "by_seed": {
+    "0": -3.78244,
+    "1": -3.80243,
+    "2": -3.79917
+   },
+   "unit": "nats",
+   "value": -3.78244,
+   "spread": 0.01999
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "identical",
+    "1": "identical",
+    "2": "identical"
+   },
+   "unit": null,
+   "value": "identical",
+   "spread": 0
+  }
+ },
+ "effects": {
+  "P2.em_ari:P1.kmeans_ari": {
+   "effect": 0.763411,
+   "seeds": [
+    0.778211,
+    0.766585,
+    0.745437
+   ],
+   "spread": 0.032774,
+   "ok": true
+  },
+  "baseline.pc1_share_uncentered:baseline.pc1_share_centered": {
+   "effect": 0.0455577,
+   "seeds": [
+    0.044681,
+    0.046014,
+    0.045978
+   ],
+   "spread": 0.001365,
+   "ok": true
+  },
+  "break.loglik_final:break.one_gaussian_loglik": {
+   "effect": 0.0,
+   "seeds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.01999,
+   "ok": false
+  }
+ },
+ "precomputed": [],
+ "notes": "Synthetic sheared blobs (700, 350, 150 points). EM from a k-means start reached ARI 1 at 10 of 10 seeds in prototyping; an earlier geometry with two parallel stretched clusters got stuck at 1 of 6 seeds and was dropped. P3's start is the one-Gaussian fit itself, a fixed point of EM."
+}

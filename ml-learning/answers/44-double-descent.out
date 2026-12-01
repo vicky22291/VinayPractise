@@ -1,0 +1,67 @@
+$ python ../answers/44_double_descent_ref.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+HAVE /Users/vicky/ml-data/fashion_mnist/train-00000-of-00001.parquet 30.9 MB
+HAVE /Users/vicky/ml-data/fashion_mnist/test-00000-of-00001.parquet 5.2 MB
+
+$ python ../answers/44_double_descent_ref.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.test_error_by_p ok
+SMOKE baseline.train_error_by_p ok
+SMOKE baseline.log10_norm_by_p ok
+SMOKE P1.peak_p_over_n ok
+SMOKE baseline.peak_test_error ok
+SMOKE baseline.best_test_error ok
+SMOKE baseline.far_end_test_error ok
+SMOKE change.test_error_by_p ok
+SMOKE change.train_error_by_p ok
+SMOKE change.log10_norm_by_p ok
+SMOKE P2.peak_test_error ok
+SMOKE change.min_norm_peak_test_error ok
+SMOKE P2.peak_change_points ok
+SMOKE change.peak_p_over_n ok
+SMOKE break.labels_changed ok
+SMOKE break.test_error_by_p ok
+SMOKE break.train_error_by_p ok
+SMOKE break.peak_test_error ok
+SMOKE break.far_end_test_error ok
+SMOKE break.best_test_error ok
+SMOKE break.clean_peak_p_over_n ok
+SMOKE break.peak_p_over_n ok
+SMOKE P3.peak_moves ok
+
+$ python ../answers/44_double_descent_ref.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.test_error_by_p=0.2607,0.2353,0.2558,0.5107,0.8842,0.5233,0.2447,0.2095,0.1975 unit=fraction ratios=0.1000,0.2500,0.5000,0.9000,1.0000,1.1000,2.0000,4.0000,8.0000 seed=0
+RESULT baseline.train_error_by_p=0.1813,0.0750,0.0097,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000 unit=fraction seed=0
+RESULT baseline.log10_norm_by_p=0.1606,0.3064,0.5357,1.0253,2.7104,1.0521,0.5495,0.3093,0.1245 unit=log10 seed=0
+RESULT P1.peak_p_over_n=1 seed=0
+RESULT baseline.peak_test_error=0.884167 unit=fraction seed=0
+RESULT baseline.best_test_error=0.1975 unit=fraction p_over_n=8 seed=0
+RESULT baseline.far_end_test_error=0.1975 unit=fraction p_over_n=8 seed=0
+
+$ python ../answers/44_double_descent_ref.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT change.test_error_by_p=0.2605,0.2352,0.2545,0.4180,0.4540,0.4148,0.2438,0.2092,0.1975 unit=fraction ridge=0.1 seed=0
+RESULT change.train_error_by_p=0.1813,0.0750,0.0097,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000 unit=fraction seed=0
+RESULT change.log10_norm_by_p=0.1599,0.3045,0.5292,0.8980,0.9465,0.9058,0.5434,0.3078,0.1239 unit=log10 seed=0
+RESULT P2.peak_test_error=0.454 unit=fraction ridge=0.1 seed=0
+RESULT change.min_norm_peak_test_error=0.884167 unit=fraction seed=0
+RESULT P2.peak_change_points=-43.0167 unit=points seed=0
+RESULT change.peak_p_over_n=1 seed=0
+
+$ python ../answers/44_double_descent_ref.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.labels_changed=0.178 unit=fraction seed=0
+RESULT break.test_error_by_p=0.2743,0.2692,0.3703,0.6977,0.8958,0.7158,0.4320,0.3390,0.3092 unit=fraction noise=0.2 seed=0
+RESULT break.train_error_by_p=0.3177,0.1997,0.0583,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000 unit=fraction seed=0
+RESULT break.peak_test_error=0.895833 unit=fraction seed=0
+RESULT break.far_end_test_error=0.309167 unit=fraction p_over_n=8 seed=0
+RESULT break.best_test_error=0.269167 unit=fraction p_over_n=0.25 seed=0
+RESULT break.clean_peak_p_over_n=1 seed=0
+RESULT break.peak_p_over_n=1 seed=0
+RESULT P3.peak_moves=same seed=0

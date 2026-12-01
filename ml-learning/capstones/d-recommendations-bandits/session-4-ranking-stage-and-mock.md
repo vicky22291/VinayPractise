@@ -62,7 +62,7 @@ The replay design, written before the session, no AI. This is the prompt the AI 
 
 1. The candidates, the exploration policy and its catalogue version, and the recall ceiling.
 2. The 4 rankers; the A/B test's user hash, its declared comparison with the interval over users, and the fresh seed for the top two; the bandit; and the regret they share, descriptive only.
-3. The ECS, written yourself as `ecs(impressions)` from its Term, no AI, and the RESULT contract: every name in the Record table, with `labkit.start(lab=56)`.
+3. The ECS, written yourself as `ecs(impressions)` from its Term, no AI, and the RESULT contract: every name in the Record table, with `labkit.start(lab=116)`.
 
 ```
 $ python scripts/d4_ranking_stage_replay.py --baseline

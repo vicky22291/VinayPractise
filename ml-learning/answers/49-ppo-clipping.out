@@ -1,0 +1,66 @@
+$ python ../answers/49_ppo_clipping_ref.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+NOTHING to fetch: CartPole is synthetic, simulated in numpy at run time
+$ python ../answers/49_ppo_clipping_ref.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.untrained_return ok
+SMOKE P1.last50_return ok
+SMOKE baseline.run_sd ok
+SMOKE baseline.mean_kl ok
+SMOKE baseline.clip_frac ok
+SMOKE baseline.updates ok
+SMOKE P2.last50_return ok
+SMOKE change.run_sd ok
+SMOKE change.mean_kl ok
+SMOKE change.clip_frac ok
+SMOKE change.updates ok
+SMOKE P2.return_change ok
+SMOKE change.kl_ratio ok
+SMOKE change.grpo_last50_return ok
+SMOKE change.grpo_run_sd ok
+SMOKE change.grpo_mean_kl ok
+SMOKE break.untrained_return ok
+SMOKE P3.last50_return ok
+SMOKE break.run_sd ok
+SMOKE break.mean_kl ok
+SMOKE break.clip_frac ok
+SMOKE break.updates ok
+SMOKE P3.outcome ok
+SMOKE smoke.seconds=6.03719 unit=s device=cpu seed=0
+$ python ../answers/49_ppo_clipping_ref.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.untrained_return=21.9688 unit=steps runs=32 seed=0
+RESULT P1.last50_return=470.38 unit=steps runs=32 budget=50000 seed=0
+RESULT baseline.run_sd=21.5445 unit=steps seed=0
+RESULT baseline.mean_kl=0.00691031 unit=nats seed=0
+RESULT baseline.clip_frac=0.0846103 unit=fraction seed=0
+RESULT baseline.updates=27.5938 seed=0
+RESULT baseline.seconds=134.201 unit=s device=cpu seed=0
+$ python ../answers/49_ppo_clipping_ref.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.last50_return=360.657 unit=steps runs=32 budget=50000 seed=0
+RESULT change.run_sd=93.2851 unit=steps seed=0
+RESULT change.mean_kl=0.373402 unit=nats seed=0
+RESULT change.clip_frac=0.563809 unit=fraction seed=0
+RESULT change.updates=32.2812 seed=0
+RESULT P2.return_change=-109.723 unit=steps seed=0
+RESULT change.kl_ratio=54.0356 unit=x seed=0
+RESULT change.grpo_last50_return=197.831 unit=steps runs=32 seed=0
+RESULT change.grpo_run_sd=122.976 unit=steps seed=0
+RESULT change.grpo_mean_kl=0.00623483 unit=nats seed=0
+RESULT change.seconds=108.396 unit=s device=cpu seed=0
+$ python ../answers/49_ppo_clipping_ref.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.untrained_return=21.9688 unit=steps runs=32 seed=0
+RESULT P3.last50_return=21.7925 unit=steps runs=32 budget=50000 seed=0
+RESULT break.run_sd=2.443 unit=steps seed=0
+RESULT break.mean_kl=0 unit=nats seed=0
+RESULT break.clip_frac=0 unit=fraction seed=0
+RESULT break.updates=293.281 seed=0
+RESULT P3.outcome=near_untrained seed=0
+RESULT break.seconds=140.896 unit=s device=cpu seed=0

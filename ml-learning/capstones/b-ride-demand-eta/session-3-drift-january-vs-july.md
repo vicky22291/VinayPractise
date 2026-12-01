@@ -55,7 +55,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. Which MAE differences get which interval, and why.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the script with `labkit.start(lab=47)`, reusing B2's feature function. Annotate each AI block with one line before the first run.
+The AI then writes the script with `labkit.start(lab=107)`, reusing B2's feature function. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/b3_drift_january_vs_july.py --smoke

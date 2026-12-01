@@ -34,6 +34,7 @@ Picks are also scored with the Brier score: (1 - conf/100)^2 on a hit, (conf/100
 | 20 | | | | |
 | 30 | | | | |
 | 40 | | | | |
+| 50 | | | | |
 
 - Range hit rate: the share of num and dir rows that hit, over those 10 labs. Brier on picks: the mean over pick rows. Median Off by: over num and dir rows.
 - About 30 predictions per 10 labs give one standard error of about 7 points at an 80% target. So read only gaps above 15 points.

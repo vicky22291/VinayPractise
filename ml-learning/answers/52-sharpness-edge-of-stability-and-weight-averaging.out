@@ -1,0 +1,37 @@
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.sharpness_by_step=41.39,33.51,34.58,35.85,37.51,39.74,42.53,38.80,39.22,41.35,39.58,40.58,39.37,40.05,41.24,40.93,40.06,41.65,40.06,40.34,40.65 every=100 lr=0.05 seed=0
+RESULT baseline.sharpness_step0=41.3882 seed=0
+RESULT baseline.sharpness_min=33.515 seed=0
+RESULT baseline.sharpness_final=40.5503 last=5 seed=0
+RESULT baseline.two_over_lr=40 seed=0
+RESULT P1.sharpness_x_lr=2.02751 lr=0.05 seed=0
+RESULT baseline.train_loss=0.0597647 unit=mse seed=0
+RESULT baseline.test_acc=83.7 unit=percent seed=0
+RESULT baseline.max_train_loss=0.631321 unit=mse seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT change.sharpness_by_step=41.39,19.16,21.36,21.21,21.06,21.82,20.39,21.78,20.77,20.68,21.69,20.98,21.47,21.21,22.25,20.94,20.85,21.81,21.66,21.26,21.66 every=100 lr=0.1 seed=0
+RESULT change.sharpness_step0=41.3882 seed=0
+RESULT change.sharpness_min=19.1555 seed=0
+RESULT change.sharpness_final=21.4481 last=5 seed=0
+RESULT change.two_over_lr=20 seed=0
+RESULT change.sharpness_x_lr=2.14481 lr=0.1 seed=0
+RESULT P2.sharpness_ratio=0.528927 seed=0
+RESULT change.train_loss=0.0400265 unit=mse seed=0
+RESULT change.test_acc=84.05 unit=percent seed=0
+RESULT change.max_train_loss=0.749305 unit=mse seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P3.avg_seeds=between seed=0
+RESULT P3.avg_finetunes=near_endpoints seed=0
+RESULT break.acc_a=83.7 unit=percent seed=0
+RESULT break.acc_b=83.2 unit=percent seed=0
+RESULT break.acc_avg_seeds=51.2 unit=percent seed=0
+RESULT break.acc_ens_seeds=84.15 unit=percent seed=0
+RESULT break.acc_ft1=84 unit=percent seed=0
+RESULT break.acc_ft2=85.05 unit=percent seed=0
+RESULT break.acc_avg_ft=85.35 unit=percent seed=0
+RESULT break.acc_ens_ft=85.35 unit=percent seed=0
+RESULT break.barrier_seeds=0.342831 unit=mse seed=0
+RESULT break.barrier_ft=-0.0106057 unit=mse seed=0

@@ -61,7 +61,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The timing rule for seconds per 1,000 queries.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit. The 10 pairs print as TABLE lines.
 
-The AI then writes the script with `labkit.start(lab=49)`. Annotate each AI block with one line before the first run.
+The AI then writes the script with `labkit.start(lab=109)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/c1_tfidf_and_confused_pairs.py --smoke

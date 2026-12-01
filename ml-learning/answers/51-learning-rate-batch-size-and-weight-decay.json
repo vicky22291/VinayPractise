@@ -1,0 +1,540 @@
+{
+ "lab": "51",
+ "slug": "learning-rate-batch-size-and-weight-decay",
+ "level": "C",
+ "lane": "light",
+ "reference": "answers/51_learning_rate_batch_size_and_weight_decay_ref.py",
+ "script_sha256": "7722bac4e10f48049a372348d931346c0f0ebab5825835c54e944d7f054d1c72",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2 (light lane: every step at every seed)",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 125.63
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 105.87
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 112.38
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 66.6
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 48.57
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 58.14
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 70.04
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 51.26
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 50.02
+  }
+ ],
+ "values": {
+  "baseline.val_loss_lr_0.0005": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 2.14267,
+    "1": 2.12832,
+    "2": 2.13687
+   },
+   "unit": "nats",
+   "spread": 0.014349999999999863
+  },
+  "baseline.sec_lr_0.0005": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 22.7003,
+    "1": 22.4054,
+    "2": 18.5297
+   },
+   "unit": "s",
+   "spread": 4.1706
+  },
+  "baseline.val_loss_lr_0.0015": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.86579,
+    "1": 1.87169,
+    "2": 1.86977
+   },
+   "unit": "nats",
+   "spread": 0.005900000000000016
+  },
+  "baseline.sec_lr_0.0015": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 21.476,
+    "1": 17.5619,
+    "2": 16.6147
+   },
+   "unit": "s",
+   "spread": 4.8613
+  },
+  "baseline.val_loss_lr_0.0045": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.68594,
+    "1": 1.68179,
+    "2": 1.69706
+   },
+   "unit": "nats",
+   "spread": 0.015270000000000117
+  },
+  "baseline.sec_lr_0.0045": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 20.9104,
+    "1": 15.4177,
+    "2": 17.3779
+   },
+   "unit": "s",
+   "spread": 5.492699999999999
+  },
+  "baseline.val_loss_lr_0.0135": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.75217,
+    "1": 1.72954,
+    "2": 1.73298
+   },
+   "unit": "nats",
+   "spread": 0.022629999999999928
+  },
+  "baseline.sec_lr_0.0135": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 17.9318,
+    "1": 15.6417,
+    "2": 17.2408
+   },
+   "unit": "s",
+   "spread": 2.290099999999999
+  },
+  "baseline.val_loss_lr_0.0405": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.82247,
+    "1": 1.81765,
+    "2": 1.83362
+   },
+   "unit": "nats",
+   "spread": 0.01597000000000004
+  },
+  "baseline.sec_lr_0.0405": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 21.9201,
+    "1": 15.7491,
+    "2": 20.767
+   },
+   "unit": "s",
+   "spread": 6.171000000000001
+  },
+  "P1.best_lr": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0045,
+    "1": 0.0045,
+    "2": 0.0045
+   },
+   "unit": "",
+   "spread": 0.0
+  },
+  "baseline.best_val_loss": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.68594,
+    "1": 1.68179,
+    "2": 1.69706
+   },
+   "unit": "nats",
+   "spread": 0.015270000000000117
+  },
+  "baseline.fitted_best_lr": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00579908,
+    "1": 0.00625037,
+    "2": 0.00645107
+   },
+   "unit": "",
+   "spread": 0.0006519899999999999
+  },
+  "baseline.wsd_val_loss": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1.67274,
+    "1": 1.67012,
+    "2": 1.68785
+   },
+   "unit": "nats",
+   "spread": 0.017730000000000024
+  },
+  "change.val_loss_lr_0.0005": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.42517,
+    "1": 2.42021,
+    "2": 2.42615
+   },
+   "unit": "nats",
+   "spread": 0.005939999999999834
+  },
+  "change.sec_lr_0.0005": {
+   "mode": "change",
+   "by_seed": {
+    "0": 12.7136,
+    "1": 9.57016,
+    "2": 11.7307
+   },
+   "unit": "s",
+   "spread": 3.14344
+  },
+  "change.val_loss_lr_0.0015": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.20243,
+    "1": 2.18538,
+    "2": 2.19418
+   },
+   "unit": "nats",
+   "spread": 0.01705000000000023
+  },
+  "change.sec_lr_0.0015": {
+   "mode": "change",
+   "by_seed": {
+    "0": 11.4188,
+    "1": 7.57981,
+    "2": 10.0009
+   },
+   "unit": "s",
+   "spread": 3.838989999999999
+  },
+  "change.val_loss_lr_0.0045": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.9444,
+    "1": 1.94454,
+    "2": 1.95746
+   },
+   "unit": "nats",
+   "spread": 0.013060000000000072
+  },
+  "change.sec_lr_0.0045": {
+   "mode": "change",
+   "by_seed": {
+    "0": 12.6266,
+    "1": 8.51863,
+    "2": 10.4732
+   },
+   "unit": "s",
+   "spread": 4.10797
+  },
+  "change.val_loss_lr_0.0135": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.82794,
+    "1": 1.8309,
+    "2": 1.83029
+   },
+   "unit": "nats",
+   "spread": 0.0029600000000000737
+  },
+  "change.sec_lr_0.0135": {
+   "mode": "change",
+   "by_seed": {
+    "0": 14.1897,
+    "1": 10.1029,
+    "2": 10.4441
+   },
+   "unit": "s",
+   "spread": 4.0868
+  },
+  "change.val_loss_lr_0.0405": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.87691,
+    "1": 1.90924,
+    "2": 1.88522
+   },
+   "unit": "nats",
+   "spread": 0.03232999999999997
+  },
+  "change.sec_lr_0.0405": {
+   "mode": "change",
+   "by_seed": {
+    "0": 12.3018,
+    "1": 10.0818,
+    "2": 12.6218
+   },
+   "unit": "s",
+   "spread": 2.540000000000001
+  },
+  "change.best_lr": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.0135,
+    "1": 0.0135,
+    "2": 0.0135
+   },
+   "unit": "",
+   "spread": 0.0
+  },
+  "change.best_val_loss": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.82794,
+    "1": 1.8309,
+    "2": 1.83029
+   },
+   "unit": "nats",
+   "spread": 0.0029600000000000737
+  },
+  "change.fitted_best_lr": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.0168913,
+    "1": 0.0149348,
+    "2": 0.0167866
+   },
+   "unit": "",
+   "spread": 0.0019565000000000016
+  },
+  "P2.lr_factor": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.91277,
+    "1": 2.38942,
+    "2": 2.60214
+   },
+   "unit": "",
+   "spread": 0.5233500000000002
+  },
+  "change.grid_factor": {
+   "mode": "change",
+   "by_seed": {
+    "0": 3.0,
+    "1": 3.0,
+    "2": 3.0
+   },
+   "unit": "",
+   "spread": 0.0
+  },
+  "break.adamw_val_loss": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1.68594,
+    "1": 1.68179,
+    "2": 1.69708
+   },
+   "unit": "nats",
+   "spread": 0.015290000000000026
+  },
+  "break.l2_val_loss": {
+   "mode": "break",
+   "by_seed": {
+    "0": 2.58049,
+    "1": 2.58224,
+    "2": 2.59297
+   },
+   "unit": "nats",
+   "spread": 0.012480000000000047
+  },
+  "P3.l2_minus_adamw": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.894554,
+    "1": 0.900446,
+    "2": 0.895892
+   },
+   "unit": "nats",
+   "spread": 0.005892000000000008
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "worse_over_0.3",
+    "1": "worse_over_0.3",
+    "2": "worse_over_0.3"
+   },
+   "unit": ""
+  },
+  "break.no_warmup_val_loss_top_lr": {
+   "mode": "break",
+   "by_seed": {
+    "0": 2.55866,
+    "1": 2.55265,
+    "2": 2.52006
+   },
+   "unit": "nats",
+   "spread": 0.03860000000000019
+  },
+  "break.no_warmup_minus_warmup_top_lr": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.736193,
+    "1": 0.735002,
+    "2": 0.686443
+   },
+   "unit": "nats",
+   "spread": 0.04974999999999996
+  }
+ },
+ "effects": {
+  "P2.lr_factor:1": {
+   "what": "the fitted best rate moves at 4x batch",
+   "kind": "taught",
+   "effect": 1.6347766666666665,
+   "seeds": [
+    1.91277,
+    1.3894199999999999,
+    1.60214
+   ],
+   "spread": 0.5233500000000002,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "change.grid_factor:1": {
+   "what": "the grid pick moves at 4x batch",
+   "kind": "taught",
+   "effect": 2.0,
+   "seeds": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "spread": 0.0,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P3.l2_minus_adamw:0": {
+   "what": "L2 inside Adam against decoupled decay",
+   "kind": "taught",
+   "effect": 0.896964,
+   "seeds": [
+    0.894554,
+    0.900446,
+    0.895892
+   ],
+   "spread": 0.005892000000000008,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "break.no_warmup_minus_warmup_top_lr:0": {
+   "what": "no warmup at the top rate",
+   "kind": "record",
+   "effect": 0.7192126666666666,
+   "seeds": [
+    0.736193,
+    0.735002,
+    0.686443
+   ],
+   "spread": 0.04974999999999996,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "baseline.wsd_val_loss:baseline.best_val_loss": {
+   "what": "WSD against cosine at the best rate",
+   "kind": "record",
+   "effect": -0.011359999999999962,
+   "seeds": [
+    -0.0132000000000001,
+    -0.011669999999999847,
+    -0.00920999999999994
+   ],
+   "spread": 0.00399000000000016,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "change.best_val_loss:baseline.best_val_loss": {
+   "what": "the loss cost of 4x batch at fixed tokens",
+   "kind": "record",
+   "effect": 0.14144666666666664,
+   "seeds": [
+    0.1419999999999999,
+    0.14911000000000008,
+    0.13322999999999996
+   ],
+   "spread": 0.015880000000000116,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Scratch runs before the shipped config (seed 0 unless noted, not reference runs). nanoGPT init N(0, 0.02) with scaled residual projections, clipping 1.0, same grid: batch 32 losses 2.0759, 1.8902, 1.7739, 1.7989, 1.8710; batch 128 losses 2.3287, 2.1532, 1.9905, 2.0069, 2.6307; fitted best 0.00642 then 0.00705, factor 1.10, grid factor 1. Default init, no clipping, factor-2 grid at batch 32 over seeds 0 and 1: 0.004 gave 1.6969 and 1.7129, 0.008 gave 1.7024 and 1.6928 (argmin flipped between seeds), so the shipped grid steps by 3. Default init, no clipping, batch 32, seeds 0 and 1: AdamW at 0.0045 gave 1.6897 and 1.7054; no warmup at 0.0045 gave 1.7052 and 1.7173 (no clear effect); no warmup at 0.0135 gave 1.8129 and 1.7899 against 1.7290 and 1.7542 with warmup; Adam with L2 0.1 at 0.0045 gave 2.5753 and 2.5762.",
+ "derived": {
+  "sum_lr_at_best_b32": {
+   "what": "sum of the step sizes over the batch-32 cosine run at P1's rate",
+   "by_seed": {
+    "0": 2.396025,
+    "1": 2.396025,
+    "2": 2.396025
+   }
+  },
+  "adamw_kept_fraction": {
+   "what": "AdamW: the fraction of each weight its decay alone leaves after the run",
+   "by_seed": {
+    "0": 0.7869096991790243,
+    "1": 0.7869096991790243,
+    "2": 0.7869096991790243
+   }
+  },
+  "p1_margin": {
+   "what": "second-best minus best loss in the batch-32 sweep",
+   "by_seed": {
+    "0": 0.06623000000000001,
+    "1": 0.04775000000000018,
+    "2": 0.03591999999999995
+   }
+  },
+  "change_margin": {
+   "what": "second-best minus best loss in the batch-128 sweep",
+   "by_seed": {
+    "0": 0.04897000000000018,
+    "1": 0.07834000000000008,
+    "2": 0.05492999999999992
+   }
+  },
+  "lr_factor_log2": {
+   "what": "log2 of the fitted factor",
+   "by_seed": {
+    "0": 1.5423917869709682,
+    "1": 1.256660465623567,
+    "2": 1.379698583835973
+   }
+  },
+  "loss_at_old_best_batch128_minus_best": {
+   "what": "batch 128: loss at the batch-32 best rate minus the batch-128 best",
+   "by_seed": {
+    "0": 0.11646000000000001,
+    "1": 0.11363999999999996,
+    "2": 0.12717
+   }
+  }
+ }
+}

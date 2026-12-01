@@ -56,7 +56,7 @@ The replay design, written before the session, no AI. This is the prompt the AI 
 
 1. What is replayed (the test year, both saved score files, joined by row id), and what counts as the champion path.
 2. The matched rate, the swap sets, the slices and their seed.
-3. The RESULT contract: every name in the Record table, with `labkit.start(lab=44)`.
+3. The RESULT contract: every name in the Record table, with `labkit.start(lab=104)`.
 
 ```
 $ python scripts/a4_shadow_replay.py --baseline

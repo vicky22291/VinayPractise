@@ -1,0 +1,50 @@
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --download
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+NOTHING to fetch: CartPole is synthetic, simulated in numpy at run time
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --smoke
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+SMOKE baseline.untrained_return ok
+SMOKE P1.last50_return ok
+SMOKE baseline.run_sd ok
+SMOKE baseline.seconds=1.59074 unit=s device=cpu seed=0
+SMOKE P2.last50_return ok
+SMOKE change.run_sd ok
+SMOKE P2.return_change ok
+SMOKE change.grad_var_none ok
+SMOKE change.grad_var_baseline ok
+SMOKE P2.grad_var_ratio ok
+SMOKE change.seconds=7.10678 unit=s device=cpu seed=0
+SMOKE break.untrained_return ok
+SMOKE P3.last50_return ok
+SMOKE P3.outcome ok
+SMOKE break.seconds=0.332418 unit=s device=cpu seed=0
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --check
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+check: PASS
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --baseline
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT baseline.untrained_return=21.5688 unit=steps runs=32 seed=0
+RESULT P1.last50_return=376.551 unit=steps runs=32 episodes=500 seed=0
+RESULT baseline.run_sd=139.084 unit=steps seed=0
+RESULT baseline.seconds=45.5247 unit=s device=cpu seed=0
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --change
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT P2.last50_return=494.288 unit=steps runs=32 episodes=500 seed=0
+RESULT change.run_sd=11.7295 unit=steps seed=0
+RESULT P2.return_change=117.737 unit=steps seed=0
+RESULT change.grad_var_none=1.24306 policies=8 seed=0
+RESULT change.grad_var_baseline=0.566451 policies=8 seed=0
+RESULT P2.grad_var_ratio=2.19447 unit=x seed=0
+RESULT change.seconds=231.206 unit=s device=cpu seed=0
+$ python ../answers/48_reinforce_with_a_baseline_ref.py --break
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu
+SEED seed=0 pythonhashseed=0
+RESULT break.untrained_return=21.5688 unit=steps runs=32 seed=0
+RESULT P3.last50_return=9.35625 unit=steps runs=32 episodes=500 seed=0
+RESULT P3.outcome=below_untrained seed=0
+RESULT break.seconds=51.2744 unit=s device=cpu seed=0

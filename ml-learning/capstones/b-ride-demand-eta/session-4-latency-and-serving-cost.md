@@ -58,7 +58,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. How CPU time is read, and how it can differ from wall time.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the script with `labkit.start(lab=48)`. Annotate each AI block with one line before the first run.
+The AI then writes the script with `labkit.start(lab=108)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/b4_latency_and_serving_cost.py --smoke

@@ -61,7 +61,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The paired test, and how the 4-method table joins C1's and C2's predictions to the same 231 items.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the generation loop and the mlx-lm calls with `labkit.start(lab=52, device="mlx")`. Annotate each AI block with one line before the first run.
+The AI then writes the generation loop and the mlx-lm calls with `labkit.start(lab=112, device="mlx")`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/c4_lora_vs_few_shot.py --smoke

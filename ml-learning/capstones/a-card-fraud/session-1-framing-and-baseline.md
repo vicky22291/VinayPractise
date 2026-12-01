@@ -70,7 +70,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. The metric: PR-AUC, both bootstrap schemes, the seed.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit. Each mode prints only its own rows.
 
-The AI then writes `--baseline` and `--change` from your prompt, with `labkit.start(lab=41)`. Annotate each AI block with one line before the first run.
+The AI then writes `--baseline` and `--change` from your prompt, with `labkit.start(lab=101)`. Annotate each AI block with one line before the first run.
 
 ```
 $ python scripts/a1_framing_and_baseline.py --smoke

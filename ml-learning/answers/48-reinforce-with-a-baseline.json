@@ -1,0 +1,333 @@
+{
+ "lab": 48,
+ "slug": "48-reinforce-with-a-baseline",
+ "level": "C",
+ "lane": "light",
+ "reference": "answers/48_reinforce_with_a_baseline_ref.py",
+ "script_sha256": "ec4338a90ff6fe0e1ebfc3cd4d29700f76262a2b32fe0039d9e13d9dbac07e6a",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2; heavy labs: the baseline spread applies to every step",
+ "runs": [
+  {
+   "mode": "download",
+   "seed": 0,
+   "wall_s": 3.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 207.5,
+   "cpu_s": 1.7,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "smoke",
+   "seed": 0,
+   "wall_s": 12.7,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 301.4,
+   "cpu_s": 7.6,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "check",
+   "seed": 0,
+   "wall_s": 2.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 221.7,
+   "cpu_s": 1.6,
+   "n_result": 0,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 48.9,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 288.9,
+   "cpu_s": 39.1,
+   "n_result": 4,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 236.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 299.9,
+   "cpu_s": 138.6,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 56.4,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 286.5,
+   "cpu_s": 21.5,
+   "n_result": 4,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 54.7,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 286.7,
+   "cpu_s": 38.8,
+   "n_result": 4,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 225.2,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 302.9,
+   "cpu_s": 139.0,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 42.5,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 283.8,
+   "cpu_s": 19.2,
+   "n_result": 4,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 48.9,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 289.3,
+   "cpu_s": 34.0,
+   "n_result": 4,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 224.8,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 302.4,
+   "cpu_s": 137.0,
+   "n_result": 7,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 33.7,
+   "lock": "none: run beside up to 8 other jobs, load average 20 to 40",
+   "maxrss_mb": 284.4,
+   "cpu_s": 17.1,
+   "n_result": 4,
+   "stale": false
+  }
+ ],
+ "values": {
+  "baseline.untrained_return": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 21.5688,
+    "1": 22.2188,
+    "2": 21.1375
+   },
+   "unit": "steps",
+   "value": 21.5688,
+   "spread": 1.0813
+  },
+  "P1.last50_return": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 376.551,
+    "1": 380.285,
+    "2": 352.714
+   },
+   "unit": "steps",
+   "value": 376.551,
+   "spread": 27.571
+  },
+  "baseline.run_sd": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 139.084,
+    "1": 124.523,
+    "2": 146.186
+   },
+   "unit": "steps",
+   "value": 139.084,
+   "spread": 21.663
+  },
+  "baseline.seconds": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 45.5247,
+    "1": 50.972,
+    "2": 45.2393
+   },
+   "unit": "s",
+   "value": 45.5247,
+   "spread": 5.7327
+  },
+  "P2.last50_return": {
+   "mode": "change",
+   "by_seed": {
+    "0": 494.288,
+    "1": 485.565,
+    "2": 478.718
+   },
+   "unit": "steps",
+   "value": 494.288,
+   "spread": 15.57
+  },
+  "change.run_sd": {
+   "mode": "change",
+   "by_seed": {
+    "0": 11.7295,
+    "1": 31.6781,
+    "2": 72.5313
+   },
+   "unit": "steps",
+   "value": 11.7295,
+   "spread": 60.8018
+  },
+  "P2.return_change": {
+   "mode": "change",
+   "by_seed": {
+    "0": 117.737,
+    "1": 105.28,
+    "2": 126.004
+   },
+   "unit": "steps",
+   "value": 117.737,
+   "spread": 20.724
+  },
+  "change.grad_var_none": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.24306,
+    "1": 1.32134,
+    "2": 1.26312
+   },
+   "unit": null,
+   "value": 1.24306,
+   "spread": 0.07828
+  },
+  "change.grad_var_baseline": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.566451,
+    "1": 0.628558,
+    "2": 0.621742
+   },
+   "unit": null,
+   "value": 0.566451,
+   "spread": 0.062107
+  },
+  "P2.grad_var_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.19447,
+    "1": 2.10217,
+    "2": 2.03158
+   },
+   "unit": "x",
+   "value": 2.19447,
+   "spread": 0.16289
+  },
+  "change.seconds": {
+   "mode": "change",
+   "by_seed": {
+    "0": 231.206,
+    "1": 223.223,
+    "2": 222.378
+   },
+   "unit": "s",
+   "value": 231.206,
+   "spread": 8.828
+  },
+  "break.untrained_return": {
+   "mode": "break",
+   "by_seed": {
+    "0": 21.5688,
+    "1": 22.2188,
+    "2": 21.1375
+   },
+   "unit": "steps",
+   "value": 21.5688,
+   "spread": 1.0813
+  },
+  "P3.last50_return": {
+   "mode": "break",
+   "by_seed": {
+    "0": 9.35625,
+    "1": 9.35437,
+    "2": 9.35125
+   },
+   "unit": "steps",
+   "value": 9.35625,
+   "spread": 0.005
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "below_untrained",
+    "1": "below_untrained",
+    "2": "below_untrained"
+   },
+   "unit": null,
+   "value": "below_untrained",
+   "spread": 0
+  },
+  "break.seconds": {
+   "mode": "break",
+   "by_seed": {
+    "0": 51.2744,
+    "1": 39.5017,
+    "2": 28.9436
+   },
+   "unit": "s",
+   "value": 51.2744,
+   "spread": 22.3308
+  }
+ },
+ "effects": {
+  "P2.last50_return:P1.last50_return": {
+   "effect": 117.737,
+   "seeds": {
+    "0": 117.737,
+    "1": 105.28,
+    "2": 126.004
+   },
+   "spread": 27.571,
+   "ok": true
+  },
+  "change.grad_var_none:change.grad_var_baseline": {
+   "effect": 0.676609,
+   "seeds": {
+    "0": 0.676609,
+    "1": 0.692782,
+    "2": 0.641378
+   },
+   "spread": 0.07828,
+   "ok": true
+  },
+  "break.untrained_return:P3.last50_return": {
+   "effect": 12.21255,
+   "seeds": {
+    "0": 12.21255,
+    "1": 12.86443,
+    "2": 11.78625
+   },
+   "spread": 1.0813,
+   "ok": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Mean of 32 runs per seed. Tuned to 500 episodes, Adam 0.03, so the baseline effect clears 2x the seed spread; the gradient variance is averaged over the initial policies of runs 0 to 7. P3 is the sign flip, with five bands checked in the lab file's order. Values were identical across two full reference runs; runs record wall and CPU seconds."
+}

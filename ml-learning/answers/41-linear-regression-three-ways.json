@@ -1,0 +1,517 @@
+{
+ "lab": "41",
+ "slug": "41-linear-regression-three-ways",
+ "level": "W",
+ "lane": "light",
+ "reference": "m8-classical-models/scripts/41_linear_regression_three_ways.py",
+ "script_sha256": "8d7d539a968dd6845cedbe66eee3c60b292a4b9ae59a04a1308a4a647a31e75b",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "The tolerance of a value is its seed spread: max minus min over seeds 0, 1 and 2 (for a list, the largest spread of any entry; for a label, 0 when all three seeds agree). An effect A:B is the mean over the seeds of A minus B (B a value or a constant); it is ok when its size exceeds 2 x the larger spread of A and B.",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 1.24,
+   "lock": false,
+   "maxrss_mb": 208.9,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 16.62,
+   "lock": false,
+   "maxrss_mb": 209.3,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 1.19,
+   "lock": false,
+   "maxrss_mb": 206.4,
+   "n_result": 13,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 1.23,
+   "lock": false,
+   "maxrss_mb": 208.0,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 14.88,
+   "lock": false,
+   "maxrss_mb": 210.2,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 3.47,
+   "lock": false,
+   "maxrss_mb": 206.0,
+   "n_result": 13,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 1.36,
+   "lock": false,
+   "maxrss_mb": 205.8,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 13.61,
+   "lock": false,
+   "maxrss_mb": 209.7,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 1.53,
+   "lock": false,
+   "maxrss_mb": 206.1,
+   "n_result": 13,
+   "stale": false
+  }
+ ],
+ "values": {
+  "baseline.train_mse": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.48274,
+    "1": 0.48232,
+    "2": 0.480392
+   },
+   "unit": "($100k)^2",
+   "value": 0.48274,
+   "spread": 0.002348
+  },
+  "baseline.test_mse": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.485378,
+    "1": 0.487498,
+    "2": 0.494719
+   },
+   "unit": "($100k)^2",
+   "value": 0.485378,
+   "spread": 0.009341
+  },
+  "baseline.condition_number": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 254.614,
+    "1": 258.734,
+    "2": 267.045
+   },
+   "unit": null,
+   "value": 254.614,
+   "spread": 12.431
+  },
+  "P1.gd_steps": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 90,
+    "1": 92,
+    "2": 90
+   },
+   "unit": "steps",
+   "value": 90,
+   "spread": 2.0
+  },
+  "baseline.newton_steps_least_squares": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "steps",
+   "value": 1,
+   "spread": 0.0
+  },
+  "baseline.newton_vs_closed_form": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 2.88658e-15,
+    "1": 5.44009e-15,
+    "2": 1.55431e-15
+   },
+   "unit": null,
+   "value": 2.88658e-15,
+   "spread": 3.88578e-15
+  },
+  "baseline.newton_steps_logistic": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 7,
+    "1": 7,
+    "2": 7
+   },
+   "unit": "steps",
+   "value": 7,
+   "spread": 0.0
+  },
+  "baseline.newton_vs_sklearn_logistic": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 3.1912e-06,
+    "1": 1.33516e-06,
+    "2": 1.63349e-07
+   },
+   "unit": null,
+   "value": 3.1912e-06,
+   "spread": 3.02785e-06
+  },
+  "baseline.logistic_test_acc": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.833818,
+    "1": 0.843992,
+    "2": 0.83406
+   },
+   "unit": "fraction",
+   "value": 0.833818,
+   "spread": 0.010174
+  },
+  "change.budget_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 90,
+    "1": 92,
+    "2": 90
+   },
+   "unit": "steps",
+   "value": 90,
+   "spread": 2.0
+  },
+  "change.condition_number": {
+   "mode": "change",
+   "by_seed": {
+    "0": 262509000000.0,
+    "1": 261429000000.0,
+    "2": 265281000000.0
+   },
+   "unit": null,
+   "value": 262509000000.0,
+   "spread": 3852000000.0
+  },
+  "change.closed_form_train_mse": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.48274,
+    "1": 0.48232,
+    "2": 0.480392
+   },
+   "unit": "($100k)^2",
+   "value": 0.48274,
+   "spread": 0.002348
+  },
+  "change.closed_form_test_mse": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.485378,
+    "1": 0.487498,
+    "2": 0.494719
+   },
+   "unit": "($100k)^2",
+   "value": 0.485378,
+   "spread": 0.009341
+  },
+  "P2.mse_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 5.46965,
+    "1": 5.45078,
+    "2": 5.49188
+   },
+   "unit": "x",
+   "value": 5.46965,
+   "spread": 0.0411
+  },
+  "change.mse_ratio_at_1000": {
+   "mode": "change",
+   "by_seed": {
+    "0": 3.86601,
+    "1": 3.87704,
+    "2": 3.87768
+   },
+   "unit": "x",
+   "value": 3.86601,
+   "spread": 0.01167
+  },
+  "change.mse_ratio_at_10000": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.36574,
+    "1": 2.37596,
+    "2": 2.36085
+   },
+   "unit": "x",
+   "value": 2.36574,
+   "spread": 0.01511
+  },
+  "change.mse_ratio_at_100000": {
+   "mode": "change",
+   "by_seed": {
+    "0": 2.29911,
+    "1": 2.31037,
+    "2": 2.29465
+   },
+   "unit": "x",
+   "value": 2.29911,
+   "spread": 0.01572
+  },
+  "change.gd_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": "none",
+    "1": "none",
+    "2": "none"
+   },
+   "unit": "steps",
+   "value": "none",
+   "spread": 0
+  },
+  "change.newton_steps_least_squares": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "steps",
+   "value": 1,
+   "spread": 0.0
+  },
+  "change.newton_mse_ratio": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "x",
+   "value": 1,
+   "spread": 0.0
+  },
+  "change.seconds": {
+   "mode": "change",
+   "by_seed": {
+    "0": 15.5274,
+    "1": 13.5164,
+    "2": 12.2059
+   },
+   "unit": "s",
+   "value": 15.5274,
+   "spread": 3.3215
+  },
+  "break.rank_without_copy": {
+   "mode": "break",
+   "by_seed": {
+    "0": 9,
+    "1": 9,
+    "2": 9
+   },
+   "unit": null,
+   "value": 9,
+   "spread": 0.0
+  },
+  "break.rank_with_copy": {
+   "mode": "break",
+   "by_seed": {
+    "0": 9,
+    "1": 9,
+    "2": 9
+   },
+   "unit": null,
+   "value": 9,
+   "spread": 0.0
+  },
+  "break.log10_cond_xtx": {
+   "mode": "break",
+   "by_seed": {
+    "0": 16.77,
+    "1": 16.66,
+    "2": 16.57
+   },
+   "unit": null,
+   "value": 16.77,
+   "spread": 0.2
+  },
+  "break.original_coef": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.767091,
+    "1": 0.771823,
+    "2": 0.763942
+   },
+   "unit": null,
+   "value": 0.767091,
+   "spread": 0.007881
+  },
+  "break.lstsq_copy_coefs": {
+   "mode": "break",
+   "by_seed": {
+    "0": [
+     0.383545,
+     0.383545
+    ],
+    "1": [
+     0.385912,
+     0.385912
+    ],
+    "2": [
+     0.381971,
+     0.381971
+    ]
+   },
+   "unit": null,
+   "value": [
+    0.383545,
+    0.383545
+   ],
+   "spread": 0.003941
+  },
+  "break.lstsq_test_mse_ratio": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "unit": "x",
+   "value": 1,
+   "spread": 0.0
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "split_evenly",
+    "1": "split_evenly",
+    "2": "split_evenly"
+   },
+   "unit": null,
+   "value": "split_evenly",
+   "spread": 0
+  },
+  "break.solve_outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "error",
+    "1": "error",
+    "2": "error"
+   },
+   "unit": null,
+   "value": "error",
+   "spread": 0
+  },
+  "break.solve_copies_error": {
+   "mode": "break",
+   "by_seed": {
+    "0": 6,
+    "1": 4,
+    "2": 3
+   },
+   "unit": null,
+   "value": 6,
+   "spread": 3.0
+  },
+  "break.solve_copies_huge": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1,
+    "1": 3,
+    "2": 2
+   },
+   "unit": null,
+   "value": 1,
+   "spread": 2.0
+  },
+  "break.solve_copies_normal": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 3
+   },
+   "unit": null,
+   "value": 1,
+   "spread": 2.0
+  },
+  "break.ridge_copy_coefs": {
+   "mode": "break",
+   "by_seed": {
+    "0": [
+     0.383556,
+     0.383556
+    ],
+    "1": [
+     0.385914,
+     0.385914
+    ],
+    "2": [
+     0.381976,
+     0.381976
+    ]
+   },
+   "unit": null,
+   "value": [
+    0.383556,
+    0.383556
+   ],
+   "spread": 0.003938
+  },
+  "break.ridge_test_mse_ratio": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1.00002,
+    "1": 0.999967,
+    "2": 1.00002
+   },
+   "unit": "x",
+   "value": 1.00002,
+   "spread": 5.3e-05
+  }
+ },
+ "effects": {
+  "P2.mse_ratio:1.01": {
+   "effect": 4.46077,
+   "seeds": [
+    4.45965,
+    4.44078,
+    4.48188
+   ],
+   "spread": 0.0411,
+   "ok": true
+  },
+  "change.condition_number:baseline.condition_number": {
+   "effect": 263073000000.0,
+   "seeds": [
+    262509000000.0,
+    261429000000.0,
+    265281000000.0
+   ],
+   "spread": 3852000000.0,
+   "ok": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Data: OpenML 537 instead of scikit-learn's fetch_california_housing, whose figshare URL answered HTTP 403 to scripted downloads on 2026-12-01. P2 is a training-MSE ratio after P1's step count, because raw gradient descent never came within 1% inside 100,000 steps. P3 grades what lstsq gives a copied column, which is platform independent; np.linalg.solve on the same columns is record only, because its outcome depends on the BLAS and LAPACK build (break.solve_*)."
+}

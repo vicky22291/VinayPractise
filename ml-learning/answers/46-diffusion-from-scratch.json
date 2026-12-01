@@ -1,0 +1,546 @@
+{
+ "lab": "46",
+ "slug": "diffusion-from-scratch",
+ "level": "W",
+ "lane": "light",
+ "reference": "m9-representations-and-diffusion/scripts/46_diffusion_from_scratch.py",
+ "script_sha256": "cc67ece345649d15ee2e18d8bc84cfcf2aa267ed7a5ecd159679d865d22580bb",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=cpu",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2 (light lane: every step at every seed)",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 66.0,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 68.23,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 63.31,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 61.37,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 69.99,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 47.87,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 135.1,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 85.54,
+   "n_result": 12,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 43.06,
+   "n_result": 12,
+   "stale": false
+  }
+ ],
+ "values": {
+  "baseline.alpha_bar_T": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 2.03901e-05,
+    "1": 2.03901e-05,
+    "2": 2.03901e-05
+   },
+   "unit": "",
+   "value": 2.03901e-05,
+   "spread": 0.0
+  },
+  "baseline.params": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 35714.0,
+    "1": 35714.0,
+    "2": 35714.0
+   },
+   "unit": "",
+   "value": 35714.0,
+   "spread": 0.0
+  },
+  "baseline.final_loss": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.218494,
+    "1": 0.21963,
+    "2": 0.219556
+   },
+   "unit": "mse",
+   "value": 0.218494,
+   "spread": 0.0011359999999999981
+  },
+  "baseline.train_seconds": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 63.243,
+    "1": 65.5889,
+    "2": 56.6336
+   },
+   "unit": "s",
+   "value": 63.243,
+   "spread": 8.955299999999994
+  },
+  "P1.near_frac": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.9598,
+    "1": 0.9792,
+    "2": 0.9744
+   },
+   "unit": "fraction",
+   "value": 0.9598,
+   "spread": 0.019399999999999973
+  },
+  "baseline.modes_hit": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 8.0,
+    "1": 8.0,
+    "2": 8.0
+   },
+   "unit": "",
+   "value": 8.0,
+   "spread": 0.0
+  },
+  "baseline.within_mode_std": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0909945,
+    "1": 0.092191,
+    "2": 0.0892621
+   },
+   "unit": "",
+   "value": 0.0909945,
+   "spread": 0.002928899999999998
+  },
+  "baseline.mmd": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.00597189,
+    "1": 0.00664183,
+    "2": 0.0043035
+   },
+   "unit": "",
+   "value": 0.00597189,
+   "spread": 0.0023383299999999996
+  },
+  "baseline.true_near_frac": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.9914,
+    "1": 0.9892,
+    "2": 0.99
+   },
+   "unit": "fraction",
+   "value": 0.9914,
+   "spread": 0.0021999999999999797
+  },
+  "baseline.true_within_mode_std": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0972087,
+    "1": 0.096729,
+    "2": 0.0974031
+   },
+   "unit": "",
+   "value": 0.0972087,
+   "spread": 0.0006741000000000108
+  },
+  "baseline.true_mmd": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": -0.000538578,
+    "1": 0.00167805,
+    "2": -0.000937048
+   },
+   "unit": "",
+   "value": -0.000538578,
+   "spread": 0.0026150979999999997
+  },
+  "P2.near_frac_10_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.74,
+    "1": 0.7792,
+    "2": 0.8008
+   },
+   "unit": "fraction",
+   "value": 0.74,
+   "spread": 0.060799999999999965
+  },
+  "change.modes_hit": {
+   "mode": "change",
+   "by_seed": {
+    "0": 8.0,
+    "1": 8.0,
+    "2": 8.0
+   },
+   "unit": "",
+   "value": 8.0,
+   "spread": 0.0
+  },
+  "change.within_mode_std": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.078828,
+    "1": 0.0753628,
+    "2": 0.0744072
+   },
+   "unit": "",
+   "value": 0.078828,
+   "spread": 0.004420799999999989
+  },
+  "change.mmd": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.0292059,
+    "1": 0.0244491,
+    "2": 0.0291605
+   },
+   "unit": "",
+   "value": 0.0292059,
+   "spread": 0.0047567999999999985
+  },
+  "P2.change_points": {
+   "mode": "change",
+   "by_seed": {
+    "0": -21.98,
+    "1": -20.0,
+    "2": -17.36
+   },
+   "unit": "points",
+   "value": -21.98,
+   "spread": 4.620000000000001
+  },
+  "change.near_frac_50_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.9432,
+    "1": 0.965,
+    "2": 0.9684
+   },
+   "unit": "fraction",
+   "value": 0.9432,
+   "spread": 0.0252
+  },
+  "change.near_frac_20_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.883,
+    "1": 0.922,
+    "2": 0.9256
+   },
+   "unit": "fraction",
+   "value": 0.883,
+   "spread": 0.04259999999999997
+  },
+  "change.near_frac_5_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.2626,
+    "1": 0.3144,
+    "2": 0.3556
+   },
+   "unit": "fraction",
+   "value": 0.2626,
+   "spread": 0.09300000000000003
+  },
+  "change.ddim_near_frac_10_steps": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.721,
+    "1": 0.7884,
+    "2": 0.8254
+   },
+   "unit": "fraction",
+   "value": 0.721,
+   "spread": 0.10440000000000005
+  },
+  "break.noise_near_frac": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.052,
+    "1": 0.0542,
+    "2": 0.0438
+   },
+   "unit": "fraction",
+   "value": 0.052,
+   "spread": 0.0104
+  },
+  "break.alpha_bar_T": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.99,
+    "1": 0.99,
+    "2": 0.99
+   },
+   "unit": "",
+   "value": 0.99,
+   "spread": 0.0
+  },
+  "break.final_loss": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.789916,
+    "1": 0.792514,
+    "2": 0.788325
+   },
+   "unit": "mse",
+   "value": 0.789916,
+   "spread": 0.004188999999999998
+  },
+  "P3.near_frac": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.1712,
+    "1": 0.171,
+    "2": 0.1756
+   },
+   "unit": "fraction",
+   "value": 0.1712,
+   "spread": 0.004599999999999993
+  },
+  "break.modes_hit": {
+   "mode": "break",
+   "by_seed": {
+    "0": 8.0,
+    "1": 8.0,
+    "2": 8.0
+   },
+   "unit": "",
+   "value": 8.0,
+   "spread": 0.0
+  },
+  "break.within_mode_std": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.149067,
+    "1": 0.144359,
+    "2": 0.145538
+   },
+   "unit": "",
+   "value": 0.149067,
+   "spread": 0.004708000000000018
+  },
+  "break.mmd": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.142301,
+    "1": 0.138793,
+    "2": 0.132977
+   },
+   "unit": "",
+   "value": 0.142301,
+   "spread": 0.009323999999999999
+  },
+  "break.mean_radius": {
+   "mode": "break",
+   "by_seed": {
+    "0": 1.54392,
+    "1": 1.5623,
+    "2": 1.57319
+   },
+   "unit": "",
+   "value": 1.54392,
+   "spread": 0.02927000000000013
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "most_miss",
+    "1": "most_miss",
+    "2": "most_miss"
+   },
+   "unit": "",
+   "value": "most_miss",
+   "spread": null,
+   "same_all_seeds": true
+  },
+  "break.div100_alpha_bar_T": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.904324,
+    "1": 0.904324,
+    "2": 0.904324
+   },
+   "unit": "",
+   "value": 0.904324,
+   "spread": 0.0
+  },
+  "break.div100_near_frac": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.9594,
+    "1": 0.9386,
+    "2": 0.9546
+   },
+   "unit": "fraction",
+   "value": 0.9594,
+   "spread": 0.02080000000000004
+  },
+  "break.div100_modes_hit": {
+   "mode": "break",
+   "by_seed": {
+    "0": 8.0,
+    "1": 8.0,
+    "2": 8.0
+   },
+   "unit": "",
+   "value": 8.0,
+   "spread": 0.0
+  }
+ },
+ "effects": {
+  "P2.change_points": {
+   "what": "10 respaced steps against all 100, in points",
+   "kind": "taught",
+   "effect": -19.78,
+   "seeds": [
+    -21.98,
+    -20.0,
+    -17.36
+   ],
+   "spread": 4.620000000000001,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P3.near_frac:P1.near_frac": {
+   "what": "betas / 1,000 against the baseline, in points",
+   "kind": "taught",
+   "effect": -79.85333333333334,
+   "seeds": [
+    -78.86,
+    -80.82,
+    -79.88000000000001
+   ],
+   "spread": 1.9599999999999937,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P3.near_frac:break.noise_near_frac": {
+   "what": "betas / 1,000 against the pure-noise floor, as a ratio",
+   "kind": "taught",
+   "effect": 3.4854738874048383,
+   "seeds": [
+    3.292307692307692,
+    3.1549815498154987,
+    4.0091324200913245
+   ],
+   "spread": 0.8541508702758258,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "break.div100_near_frac:P1.near_frac": {
+   "what": "betas / 100 against the baseline, in points",
+   "kind": "record",
+   "effect": -2.0266666666666655,
+   "seeds": [
+    -0.039999999999995595,
+    -4.059999999999997,
+    -1.980000000000004
+   ],
+   "spread": 4.020000000000001,
+   "ok": false,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": true
+  },
+  "change.ddim_near_frac_10_steps:P2.near_frac_10_steps": {
+   "what": "DDIM 10 against respaced ancestral 10, in points",
+   "kind": "record",
+   "effect": 0.4933333333333345,
+   "seeds": [
+    -1.9000000000000017,
+    0.9199999999999986,
+    2.4600000000000066
+   ],
+   "spread": 4.360000000000008,
+   "ok": false,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": false
+  },
+  "change.near_frac_50_steps:P1.near_frac": {
+   "what": "50 steps against 100, in points",
+   "kind": "record",
+   "effect": -1.2266666666666648,
+   "seeds": [
+    -1.6599999999999948,
+    -1.419999999999999,
+    -0.6000000000000005
+   ],
+   "spread": 1.0599999999999943,
+   "ok": false,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": true
+  },
+  "change.near_frac_20_steps:P1.near_frac": {
+   "what": "20 steps against 100, in points",
+   "kind": "record",
+   "effect": -6.093333333333331,
+   "seeds": [
+    -7.679999999999998,
+    -5.719999999999992,
+    -4.880000000000006
+   ],
+   "spread": 2.799999999999992,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "change.near_frac_5_steps:P1.near_frac": {
+   "what": "5 steps against 100, in points",
+   "kind": "record",
+   "effect": -66.02666666666666,
+   "seeds": [
+    -69.72,
+    -66.47999999999999,
+    -61.88
+   ],
+   "spread": 7.839999999999996,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Build notes, deviations, review fixes and debriefs: the <details> blocks of the matching .md, rendered from this file."
+}

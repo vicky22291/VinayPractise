@@ -1,0 +1,44 @@
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+check: PASS
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT baseline.val_loss_lr_0.0005=2.14267 unit=nats batch=32 seed=0
+RESULT baseline.sec_lr_0.0005=22.7003 unit=s device=mps batch=32 n=1 seed=0
+RESULT baseline.val_loss_lr_0.0015=1.86579 unit=nats batch=32 seed=0
+RESULT baseline.sec_lr_0.0015=21.476 unit=s device=mps batch=32 n=1 seed=0
+RESULT baseline.val_loss_lr_0.0045=1.68594 unit=nats batch=32 seed=0
+RESULT baseline.sec_lr_0.0045=20.9104 unit=s device=mps batch=32 n=1 seed=0
+RESULT baseline.val_loss_lr_0.0135=1.75217 unit=nats batch=32 seed=0
+RESULT baseline.sec_lr_0.0135=17.9318 unit=s device=mps batch=32 n=1 seed=0
+RESULT baseline.val_loss_lr_0.0405=1.82247 unit=nats batch=32 seed=0
+RESULT baseline.sec_lr_0.0405=21.9201 unit=s device=mps batch=32 n=1 seed=0
+RESULT P1.best_lr=0.0045 batch=32 seed=0
+RESULT baseline.best_val_loss=1.68594 unit=nats seed=0
+RESULT baseline.fitted_best_lr=0.00579908 fit_outside_grid=false seed=0
+RESULT baseline.wsd_val_loss=1.67274 unit=nats lr=0.0045 decay_frac=0.2 seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT change.val_loss_lr_0.0005=2.42517 unit=nats batch=128 seed=0
+RESULT change.sec_lr_0.0005=12.7136 unit=s device=mps batch=128 n=1 seed=0
+RESULT change.val_loss_lr_0.0015=2.20243 unit=nats batch=128 seed=0
+RESULT change.sec_lr_0.0015=11.4188 unit=s device=mps batch=128 n=1 seed=0
+RESULT change.val_loss_lr_0.0045=1.9444 unit=nats batch=128 seed=0
+RESULT change.sec_lr_0.0045=12.6266 unit=s device=mps batch=128 n=1 seed=0
+RESULT change.val_loss_lr_0.0135=1.82794 unit=nats batch=128 seed=0
+RESULT change.sec_lr_0.0135=14.1897 unit=s device=mps batch=128 n=1 seed=0
+RESULT change.val_loss_lr_0.0405=1.87691 unit=nats batch=128 seed=0
+RESULT change.sec_lr_0.0405=12.3018 unit=s device=mps batch=128 n=1 seed=0
+RESULT change.best_lr=0.0135 batch=128 seed=0
+RESULT change.best_val_loss=1.82794 unit=nats seed=0
+RESULT change.fitted_best_lr=0.0168913 fit_outside_grid=false seed=0
+RESULT P2.lr_factor=2.91277 batch_ratio=4 seed=0
+RESULT change.grid_factor=3 seed=0
+HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps
+SEED seed=0 pythonhashseed=0
+RESULT break.adamw_val_loss=1.68594 unit=nats lr=0.0045 seed=0
+RESULT break.l2_val_loss=2.58049 unit=nats lr=0.0045 seed=0
+RESULT P3.l2_minus_adamw=0.894554 unit=nats seed=0
+RESULT P3.outcome=worse_over_0.3 seed=0
+RESULT break.no_warmup_val_loss_top_lr=2.55866 unit=nats lr=0.0405 seed=0
+RESULT break.no_warmup_minus_warmup_top_lr=0.736193 unit=nats seed=0

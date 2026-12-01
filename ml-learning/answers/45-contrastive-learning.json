@@ -1,0 +1,563 @@
+{
+ "lab": "45",
+ "slug": "contrastive-learning",
+ "level": "S",
+ "lane": "light",
+ "reference": "answers/45_contrastive_learning_ref.py",
+ "script_sha256": "b68ab5d7e495718c8c893e4d7064b92f96b8c9681b5ba8f359d4f7089a185c47",
+ "hw": "HW chip='Apple M4 Pro' cpu=14 gpu=20 mem_gib=24 macos=26.7.3 python=3.13.18 torch=2.14.1 device=mps",
+ "tolerance_rule": "tol = spread (max - min) over seeds 0, 1, 2 (light lane: every step at every seed)",
+ "runs": [
+  {
+   "mode": "baseline",
+   "seed": 0,
+   "wall_s": 67.16,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 1,
+   "wall_s": 73.8,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "baseline",
+   "seed": 2,
+   "wall_s": 69.17,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 0,
+   "wall_s": 61.81,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 1,
+   "wall_s": 67.27,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "change",
+   "seed": 2,
+   "wall_s": 62.95,
+   "n_result": 9,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 0,
+   "wall_s": 83.39,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 1,
+   "wall_s": 71.42,
+   "n_result": 11,
+   "stale": false
+  },
+  {
+   "mode": "break",
+   "seed": 2,
+   "wall_s": 71.91,
+   "n_result": 11,
+   "stale": false
+  }
+ ],
+ "values": {
+  "P1.probe_acc": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.8509,
+    "1": 0.8487,
+    "2": 0.8474
+   },
+   "unit": "fraction",
+   "value": 0.8509,
+   "spread": 0.0034999999999999476
+  },
+  "baseline.recall1_z": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.7487,
+    "1": 0.7393,
+    "2": 0.7361
+   },
+   "unit": "fraction",
+   "value": 0.7487,
+   "spread": 0.012600000000000056
+  },
+  "baseline.recall1_h": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.7961,
+    "1": 0.7958,
+    "2": 0.7932
+   },
+   "unit": "fraction",
+   "value": 0.7961,
+   "spread": 0.0029000000000000137
+  },
+  "baseline.final_loss": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 4.56769,
+    "1": 4.57103,
+    "2": 4.56704
+   },
+   "unit": "",
+   "value": 4.56769,
+   "spread": 0.003989999999999938
+  },
+  "baseline.pos_cos": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.93757,
+    "1": 0.934182,
+    "2": 0.930187
+   },
+   "unit": "",
+   "value": 0.93757,
+   "spread": 0.007383000000000028
+  },
+  "baseline.neg_cos": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.0263374,
+    "1": 0.0105544,
+    "2": 0.00913732
+   },
+   "unit": "",
+   "value": 0.0263374,
+   "spread": 0.01720008
+  },
+  "baseline.train_seconds": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 52.7096,
+    "1": 57.4739,
+    "2": 51.535
+   },
+   "unit": "s",
+   "value": 52.7096,
+   "spread": 5.938900000000004
+  },
+  "baseline.random_probe_acc": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.8219,
+    "1": 0.8157,
+    "2": 0.8142
+   },
+   "unit": "fraction",
+   "value": 0.8219,
+   "spread": 0.007699999999999929
+  },
+  "baseline.random_recall1_h": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.7456,
+    "1": 0.7475,
+    "2": 0.745
+   },
+   "unit": "fraction",
+   "value": 0.7456,
+   "spread": 0.0025000000000000577
+  },
+  "baseline.pixels_probe_acc": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.8018,
+    "1": 0.8018,
+    "2": 0.8018
+   },
+   "unit": "fraction",
+   "value": 0.8018,
+   "spread": 0.0
+  },
+  "baseline.pixels_recall1": {
+   "mode": "baseline",
+   "by_seed": {
+    "0": 0.8155,
+    "1": 0.8155,
+    "2": 0.8155
+   },
+   "unit": "fraction",
+   "value": 0.8155,
+   "spread": 0.0
+  },
+  "change.recall1_h": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.7995,
+    "1": 0.7996,
+    "2": 0.7967
+   },
+   "unit": "fraction",
+   "value": 0.7995,
+   "spread": 0.0029000000000000137
+  },
+  "change.final_loss": {
+   "mode": "change",
+   "by_seed": {
+    "0": 1.42199,
+    "1": 1.41515,
+    "2": 1.42763
+   },
+   "unit": "",
+   "value": 1.42199,
+   "spread": 0.012480000000000047
+  },
+  "change.pos_cos": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.82737,
+    "1": 0.815425,
+    "2": 0.828984
+   },
+   "unit": "",
+   "value": 0.82737,
+   "spread": 0.013559000000000099
+  },
+  "change.neg_cos": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.0439834,
+    "1": 0.0823947,
+    "2": 0.0880389
+   },
+   "unit": "",
+   "value": 0.0439834,
+   "spread": 0.044055500000000004
+  },
+  "change.train_seconds": {
+   "mode": "change",
+   "by_seed": {
+    "0": 51.7653,
+    "1": 55.3151,
+    "2": 52.1405
+   },
+   "unit": "s",
+   "value": 51.7653,
+   "spread": 3.5497999999999976
+  },
+  "P2.recall1_z": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.7852,
+    "1": 0.7821,
+    "2": 0.7853
+   },
+   "unit": "fraction",
+   "value": 0.7852,
+   "spread": 0.0031999999999999806
+  },
+  "P2.probe_acc": {
+   "mode": "change",
+   "by_seed": {
+    "0": 0.8476,
+    "1": 0.8482,
+    "2": 0.8507
+   },
+   "unit": "fraction",
+   "value": 0.8476,
+   "spread": 0.0030999999999999917
+  },
+  "P2.recall1_z_change_points": {
+   "mode": "change",
+   "by_seed": {
+    "0": 3.65,
+    "1": 4.28,
+    "2": 4.92
+   },
+   "unit": "points",
+   "value": 3.65,
+   "spread": 1.27
+  },
+  "P2.probe_change_points": {
+   "mode": "change",
+   "by_seed": {
+    "0": -0.33,
+    "1": -0.05,
+    "2": 0.33
+   },
+   "unit": "points",
+   "value": -0.33,
+   "spread": 0.66
+  },
+  "break.recall1_z": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.6754,
+    "1": 0.6717,
+    "2": 0.6827
+   },
+   "unit": "fraction",
+   "value": 0.6754,
+   "spread": 0.01100000000000001
+  },
+  "P3.recall1_h": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.7063,
+    "1": 0.71,
+    "2": 0.7309
+   },
+   "unit": "fraction",
+   "value": 0.7063,
+   "spread": 0.024599999999999955
+  },
+  "break.probe_acc": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.8161,
+    "1": 0.8126,
+    "2": 0.8156
+   },
+   "unit": "fraction",
+   "value": 0.8161,
+   "spread": 0.0035000000000000586
+  },
+  "break.final_loss": {
+   "mode": "break",
+   "by_seed": {
+    "0": 4.29479,
+    "1": 4.294,
+    "2": 4.29521
+   },
+   "unit": "",
+   "value": 4.29479,
+   "spread": 0.0012100000000003774
+  },
+  "break.pos_cos": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.463104,
+    "1": 0.54287,
+    "2": 0.534011
+   },
+   "unit": "",
+   "value": 0.463104,
+   "spread": 0.07976599999999995
+  },
+  "break.neg_cos": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.150561,
+    "1": 0.195188,
+    "2": 0.186278
+   },
+   "unit": "",
+   "value": 0.150561,
+   "spread": 0.044627
+  },
+  "break.train_seconds": {
+   "mode": "break",
+   "by_seed": {
+    "0": 55.0623,
+    "1": 53.5742,
+    "2": 53.5469
+   },
+   "unit": "s",
+   "value": 55.0623,
+   "spread": 1.5153999999999996
+  },
+  "break.random_probe_acc": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.8219,
+    "1": 0.8157,
+    "2": 0.8142
+   },
+   "unit": "fraction",
+   "value": 0.8219,
+   "spread": 0.007699999999999929
+  },
+  "break.random_recall1_h": {
+   "mode": "break",
+   "by_seed": {
+    "0": 0.7456,
+    "1": 0.7475,
+    "2": 0.745
+   },
+   "unit": "fraction",
+   "value": 0.7456,
+   "spread": 0.0025000000000000577
+  },
+  "P3.recall1_h_change_points": {
+   "mode": "break",
+   "by_seed": {
+    "0": -8.98,
+    "1": -8.58,
+    "2": -6.23
+   },
+   "unit": "points",
+   "value": -8.98,
+   "spread": 2.75
+  },
+  "P3.outcome": {
+   "mode": "break",
+   "by_seed": {
+    "0": "no_better_than_random_init",
+    "1": "no_better_than_random_init",
+    "2": "no_better_than_random_init"
+   },
+   "unit": "",
+   "value": "no_better_than_random_init",
+   "spread": null,
+   "same_all_seeds": true
+  }
+ },
+ "effects": {
+  "P2.recall1_z_change_points": {
+   "what": "temperature 0.1 against 0.5: recall@1 on z, in points",
+   "kind": "taught",
+   "effect": 4.283333333333333,
+   "seeds": [
+    3.65,
+    4.28,
+    4.92
+   ],
+   "spread": 1.27,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P2.probe_change_points": {
+   "what": "temperature 0.1 against 0.5: the probe on h, in points (taught as null)",
+   "kind": "taught_null",
+   "effect": -0.016666666666666666,
+   "seeds": [
+    -0.33,
+    -0.05,
+    0.33
+   ],
+   "spread": 0.66,
+   "ok": true,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": false
+  },
+  "P3.recall1_h:break.random_recall1_h": {
+   "what": "identical views against the random-init encoder: recall@1 on h, in points (graded only as no better, through the P3 bin)",
+   "kind": "record",
+   "effect": -3.030000000000003,
+   "seeds": [
+    -3.93,
+    -3.750000000000009,
+    -1.4100000000000001
+   ],
+   "spread": 2.52,
+   "ok": false,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": true
+  },
+  "P3.recall1_h_change_points": {
+   "what": "identical views against the baseline: recall@1 on h, in points",
+   "kind": "taught",
+   "effect": -7.93,
+   "seeds": [
+    -8.98,
+    -8.58,
+    -6.23
+   ],
+   "spread": 2.75,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P1.probe_acc:baseline.random_probe_acc": {
+   "what": "the trained encoder's probe against the random-init encoder's, in points",
+   "kind": "record",
+   "effect": 3.1733333333333356,
+   "seeds": [
+    2.9000000000000026,
+    3.300000000000003,
+    3.3200000000000007
+   ],
+   "spread": 0.41999999999999815,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "P1.probe_acc:baseline.pixels_probe_acc": {
+   "what": "the trained encoder's probe against raw pixels, in points",
+   "kind": "record",
+   "effect": 4.720000000000006,
+   "seeds": [
+    4.910000000000004,
+    4.690000000000005,
+    4.5600000000000085
+   ],
+   "spread": 0.3499999999999952,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "baseline.recall1_h:baseline.random_recall1_h": {
+   "what": "recall@1 on h, trained against random-init, in points",
+   "kind": "record",
+   "effect": 4.899999999999997,
+   "seeds": [
+    5.049999999999999,
+    4.829999999999989,
+    4.820000000000002
+   ],
+   "spread": 0.22999999999999687,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "baseline.recall1_h:baseline.pixels_recall1": {
+   "what": "recall@1 on h against raw pixels, in points",
+   "kind": "record",
+   "effect": -2.046666666666667,
+   "seeds": [
+    -1.9399999999999973,
+    -1.970000000000005,
+    -2.2299999999999986
+   ],
+   "spread": 0.29000000000000137,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  },
+  "break.probe_acc:break.random_probe_acc": {
+   "what": "identical views against random-init: the linear probe, in points",
+   "kind": "record",
+   "effect": -0.24999999999999836,
+   "seeds": [
+    -0.5799999999999916,
+    -0.30999999999999917,
+    0.13999999999999568
+   ],
+   "spread": 0.7199999999999873,
+   "ok": false,
+   "exceeds_2x_spread": false,
+   "same_sign_all_seeds": false
+  },
+  "break.probe_acc:P1.probe_acc": {
+   "what": "identical views against the baseline: the linear probe, in points",
+   "kind": "record",
+   "effect": -3.423333333333334,
+   "seeds": [
+    -3.479999999999994,
+    -3.610000000000002,
+    -3.180000000000005
+   ],
+   "spread": 0.42999999999999705,
+   "ok": true,
+   "exceeds_2x_spread": true,
+   "same_sign_all_seeds": true
+  }
+ },
+ "precomputed": [],
+ "notes": "Build notes, deviations, review fixes and debriefs: the <details> blocks of the matching .md, rendered from this file."
+}

@@ -60,7 +60,7 @@ You write first, in this file, no AI (about 5 min). This is the prompt the AI bu
 2. How the join runs without a loop per payment (for example per card, in time order), and the 200-row brute-force check that runs before anything trains.
 3. The RESULT contract: every name in the Record table, the mode that prints it, and its unit.
 
-The AI then writes the script with `labkit.start(lab=42)` and the same feature function for both joins. Annotate each AI block with one line before the first run. `--baseline` runs the check first and stops if any of the 200 rows differs.
+The AI then writes the script with `labkit.start(lab=102)` and the same feature function for both joins. Annotate each AI block with one line before the first run. `--baseline` runs the check first and stops if any of the 200 rows differs.
 
 ```
 $ python scripts/a2_as_of_velocity_features.py --smoke
