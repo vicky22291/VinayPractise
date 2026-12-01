@@ -26,7 +26,7 @@ The decoder's real modes use an explicit device: `--device cpu`, `--device mps`,
 | [tokenizer_lab.py](scripts/tokenizer_lab.py) | Reversible byte BPE with deterministic pair ties | Separate representation experiment; it does not change the decoder's vocabulary |
 | [tensor_lab.py](scripts/tensor_lab.py) | Shapes, loss, attention, rotary identity, precision, response masking, low-rank fitting, preference loss, packed quantization | Synthetic tensors; no pretrained LLM is adapted |
 | [tiny_decoder.py](scripts/tiny_decoder.py) | One complete byte decoder with learned positions, bounded training, checkpoint resume, evaluation, generation, and cache comparison | No RoPE, dropout, distributed training, fused kernels, or production scheduling |
-| [systems_lab.py](scripts/systems_lab.py) | Lexical retrieval over synthetic versioned documents | No answer generation and no tool execution |
+| [systems_lab.py](scripts/systems_lab.py) | Lexical retrieval over synthetic versioned documents, plus a toy agent harness that replays scripted tool proposals | No language model, no answer generation beyond extractive fixture text, and no real tool side effect |
 
 ## Data and artifacts
 

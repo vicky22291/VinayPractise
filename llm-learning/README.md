@@ -48,9 +48,11 @@ This is a companion to [ml-learning](../ml-learning/README.md). Useful prerequis
 
 ## Transcript policy and coverage
 
-All **30 Stanford transcripts** have English outputs. The main reading selection keeps **CME295 Autumn 2026**, excluding the older Autumn 2025 edition's nine files from the required sequence. That leaves **13 LLM/NLP recordings**, plus **8 CME296 diffusion/vision recordings** as an elective. The [source map](sources.md) accounts for every file and identifies the exact sections to read for each chapter.
+The course uses **37 English Stanford transcripts**: 30 cleaned translations, plus 7 timestamped English caption files added on 2026-12-01. The 7 are CME295 Autumn 2026 Lectures 5 to 7 and four CS229 Spring 2026 lectures. The main reading selection keeps **CME295 Autumn 2026**, excluding the older Autumn 2025 edition's nine files from the required sequence. That leaves **20 LLM/NLP recordings**, plus **8 CME296 diffusion/vision recordings** as an elective. The [source map](sources.md) accounts for every file and identifies the exact sections to read for each chapter.
 
-The lecture collection has gaps. In particular, it contains only CS336 Lecture 1 and four selected CS224N lectures. Prerequisite mathematics, detailed runnable mechanisms, a complete small training loop, and quantization derivations are supplied here as authored supplements. The chapters synthesize the sources; they are not cleaned transcripts presented as a book.
+The new lectures extend five chapters. Chapter 12 gains LLM judges, pass@k, benchmark contamination, agent benchmarks, and arenas. Chapter 13 gains data, ZeRO, tensor, and pipeline parallelism, the roofline model, and FlashAttention. Chapter 16 gains the policy-gradient derivation behind PPO and GRPO. Chapter 18 gains paged attention, continuous batching, and speculative decoding. Chapter 19 gains dense retrieval, tool calling, MCP, memory, harnesses, and agent guardrails.
+
+The lecture collection has gaps. In particular, it contains only CS336 Lecture 1 and four selected CS224N lectures. CME295 Lectures 8 and 9 had no published video as of 2026-12-01. Prerequisite mathematics, detailed runnable mechanisms, a complete small training loop, and quantization derivations are supplied here as authored supplements. The chapters synthesize the sources; they are not cleaned transcripts presented as a book.
 
 ## Practical environment
 

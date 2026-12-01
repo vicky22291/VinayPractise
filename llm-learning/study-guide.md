@@ -37,7 +37,7 @@ The chapters and practical guides are authored material; your experiment records
 
 ## Reading at two depths
 
-The main chapter is the required path. Advanced sections identify later extensions such as rotary position encoding, distributed sharding, direct preference optimization, and grouped-query attention. Understand the mechanism and its purpose before attempting their production implementations.
+The main chapter is the required path. Advanced sections identify later extensions such as rotary position encoding, distributed sharding, direct preference optimization, and grouped-query attention. Later numbered sections in Chapters 12, 13, 16, 18, and 19 go deeper still: judge calibration and arenas, ZeRO and FlashAttention, the policy-gradient derivation, paged and speculative serving, and agent harnesses. Work their arithmetic tables by hand before reading on. Understand the mechanism and its purpose before attempting their production implementations.
 
 When a symbol appears, write its meaning and shape beside it. When a training trick appears, name the resource it saves and the new cost it adds. When a quality claim appears, ask which dataset, metric, baseline, and budget make it meaningful.
 

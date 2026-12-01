@@ -1,6 +1,6 @@
 # Contents
 
-The twenty chapters retain their current depth. They are arranged into six parts, with numbered sections, worked examples, exercises, and further reading. Follow the chapter order for the first reading; use the section links to return to a particular mechanism.
+The twenty chapters retain their current depth. They are arranged into six parts, with numbered sections, worked examples, exercises, and further reading. Chapters 12, 13, 16, 18, and 19 carry added sections for CME295 Lectures 5 to 7 and four CS229 Spring 2026 lectures (sources S14 to S20): LLM evaluation, distributed training and FlashAttention, the policy-gradient derivation behind PPO and GRPO, paged and speculative serving, and agents. Follow the chapter order for the first reading; use the section links to return to a particular mechanism.
 
 ## Part I. Representing language
 
@@ -131,9 +131,16 @@ The complete decoder becomes an experiment: a versioned corpus supplies training
 - [12.3 Tokenizers define the metric unit](chapters/12-evaluating-models-and-experiments.md#123-tokenizers-define-the-metric-unit)
 - [12.4 Fair comparisons and uncertainty](chapters/12-evaluating-models-and-experiments.md#124-fair-comparisons-and-uncertainty)
 - [12.5 Human and model-based judges](chapters/12-evaluating-models-and-experiments.md#125-human-and-model-based-judges)
-- [12.6 From evaluation to the next decision](chapters/12-evaluating-models-and-experiments.md#126-from-evaluation-to-the-next-decision)
-- [12.7 Exercises](chapters/12-evaluating-models-and-experiments.md#127-exercises)
-- [12.8 Further reading](chapters/12-evaluating-models-and-experiments.md#128-further-reading)
+- [12.6 Human ratings need an agreement baseline](chapters/12-evaluating-models-and-experiments.md#126-human-ratings-need-an-agreement-baseline)
+- [12.7 Verifiable tasks and pass@k](chapters/12-evaluating-models-and-experiments.md#127-verifiable-tasks-and-passk)
+- [12.8 From reference overlap to a model judge](chapters/12-evaluating-models-and-experiments.md#128-from-reference-overlap-to-a-model-judge)
+- [12.9 Judge biases and rubric practice](chapters/12-evaluating-models-and-experiments.md#129-judge-biases-and-rubric-practice)
+- [12.10 Benchmarks: contamination, benchmaxxing, and saturation](chapters/12-evaluating-models-and-experiments.md#1210-benchmarks-contamination-benchmaxxing-and-saturation)
+- [12.11 Evaluating agents](chapters/12-evaluating-models-and-experiments.md#1211-evaluating-agents)
+- [12.12 Arenas, Elo, and Bradley-Terry](chapters/12-evaluating-models-and-experiments.md#1212-arenas-elo-and-bradley-terry)
+- [12.13 From evaluation to the next decision](chapters/12-evaluating-models-and-experiments.md#1213-from-evaluation-to-the-next-decision)
+- [12.14 Exercises](chapters/12-evaluating-models-and-experiments.md#1214-exercises)
+- [12.15 Further reading](chapters/12-evaluating-models-and-experiments.md#1215-further-reading)
 
 ## Part IV. Training efficiency and model adaptation
 
@@ -145,9 +152,15 @@ With an evaluation protocol in place, the text examines resource constraints, in
 - [13.2 Floating-point formats and mixed precision](chapters/13-efficient-training-and-scaling.md#132-floating-point-formats-and-mixed-precision)
 - [13.3 Activation memory and gradient accumulation](chapters/13-efficient-training-and-scaling.md#133-activation-memory-and-gradient-accumulation)
 - [13.4 Data parallelism and sharding](chapters/13-efficient-training-and-scaling.md#134-data-parallelism-and-sharding)
-- [13.5 Scaling laws and compute budgets](chapters/13-efficient-training-and-scaling.md#135-scaling-laws-and-compute-budgets)
-- [13.6 Exercises](chapters/13-efficient-training-and-scaling.md#136-exercises)
-- [13.7 Further reading](chapters/13-efficient-training-and-scaling.md#137-further-reading)
+- [13.5 Why one device is not enough](chapters/13-efficient-training-and-scaling.md#135-why-one-device-is-not-enough)
+- [13.6 Data parallelism, ZeRO stages, and FSDP](chapters/13-efficient-training-and-scaling.md#136-data-parallelism-zero-stages-and-fsdp)
+- [13.7 Tensor, pipeline, and context parallelism](chapters/13-efficient-training-and-scaling.md#137-tensor-pipeline-and-context-parallelism)
+- [13.8 Mixture of experts and expert parallelism](chapters/13-efficient-training-and-scaling.md#138-mixture-of-experts-and-expert-parallelism)
+- [13.9 The roofline model and arithmetic intensity](chapters/13-efficient-training-and-scaling.md#139-the-roofline-model-and-arithmetic-intensity)
+- [13.10 FlashAttention: tiling to save memory traffic](chapters/13-efficient-training-and-scaling.md#1310-flashattention-tiling-to-save-memory-traffic)
+- [13.11 Scaling laws and compute budgets](chapters/13-efficient-training-and-scaling.md#1311-scaling-laws-and-compute-budgets)
+- [13.12 Exercises](chapters/13-efficient-training-and-scaling.md#1312-exercises)
+- [13.13 Further reading](chapters/13-efficient-training-and-scaling.md#1313-further-reading)
 
 ### [14. Instruction tuning and chat](chapters/14-instruction-tuning-and-chat.md)
 
@@ -173,11 +186,16 @@ With an evaluation protocol in place, the text examines resource constraints, in
 
 - [16.1 Feedback changes the objective](chapters/16-preferences-rewards-and-reasoning.md#161-feedback-changes-the-objective)
 - [16.2 A reference policy constrains drift](chapters/16-preferences-rewards-and-reasoning.md#162-a-reference-policy-constrains-drift)
-- [16.3 Direct preference optimization](chapters/16-preferences-rewards-and-reasoning.md#163-direct-preference-optimization)
-- [16.4 Reasoning and inference-time computation](chapters/16-preferences-rewards-and-reasoning.md#164-reasoning-and-inference-time-computation)
-- [16.5 Reward hacking and evaluation](chapters/16-preferences-rewards-and-reasoning.md#165-reward-hacking-and-evaluation)
-- [16.6 Exercises](chapters/16-preferences-rewards-and-reasoning.md#166-exercises)
-- [16.7 Further reading](chapters/16-preferences-rewards-and-reasoning.md#167-further-reading)
+- [16.3 Generation as a decision process](chapters/16-preferences-rewards-and-reasoning.md#163-generation-as-a-decision-process)
+- [16.4 The policy gradient and the zero-mean score](chapters/16-preferences-rewards-and-reasoning.md#164-the-policy-gradient-and-the-zero-mean-score)
+- [16.5 Reward-to-go, baselines, and advantages](chapters/16-preferences-rewards-and-reasoning.md#165-reward-to-go-baselines-and-advantages)
+- [16.6 PPO: reusing samples inside a clipped ratio](chapters/16-preferences-rewards-and-reasoning.md#166-ppo-reusing-samples-inside-a-clipped-ratio)
+- [16.7 GRPO, verifiable rewards, and long chains of thought](chapters/16-preferences-rewards-and-reasoning.md#167-grpo-verifiable-rewards-and-long-chains-of-thought)
+- [16.8 Direct preference optimization](chapters/16-preferences-rewards-and-reasoning.md#168-direct-preference-optimization)
+- [16.9 Reasoning and inference-time computation](chapters/16-preferences-rewards-and-reasoning.md#169-reasoning-and-inference-time-computation)
+- [16.10 Reward hacking and evaluation](chapters/16-preferences-rewards-and-reasoning.md#1610-reward-hacking-and-evaluation)
+- [16.11 Exercises](chapters/16-preferences-rewards-and-reasoning.md#1611-exercises)
+- [16.12 Further reading](chapters/16-preferences-rewards-and-reasoning.md#1612-further-reading)
 
 ## Part V. Compression and inference
 
@@ -199,10 +217,15 @@ Quantization changes numerical representation. KV caching changes which previous
 - [18.1 Prefill and decode do different work](chapters/18-kv-caches-and-serving.md#181-prefill-and-decode-do-different-work)
 - [18.2 Position and visibility are correctness conditions](chapters/18-kv-caches-and-serving.md#182-position-and-visibility-are-correctness-conditions)
 - [18.3 Worked cache ledger](chapters/18-kv-caches-and-serving.md#183-worked-cache-ledger)
-- [18.4 Serving several requests](chapters/18-kv-caches-and-serving.md#184-serving-several-requests)
-- [18.5 What the practical establishes](chapters/18-kv-caches-and-serving.md#185-what-the-practical-establishes)
-- [18.6 Exercises](chapters/18-kv-caches-and-serving.md#186-exercises)
-- [18.7 Further reading](chapters/18-kv-caches-and-serving.md#187-further-reading)
+- [18.4 Prefill is compute-bound, decode is memory-bound](chapters/18-kv-caches-and-serving.md#184-prefill-is-compute-bound-decode-is-memory-bound)
+- [18.5 Shrinking the cache: multi-query, grouped-query, and latent attention](chapters/18-kv-caches-and-serving.md#185-shrinking-the-cache-multi-query-grouped-query-and-latent-attention)
+- [18.6 Serving several requests](chapters/18-kv-caches-and-serving.md#186-serving-several-requests)
+- [18.7 Continuous batching](chapters/18-kv-caches-and-serving.md#187-continuous-batching)
+- [18.8 Paged attention and block tables](chapters/18-kv-caches-and-serving.md#188-paged-attention-and-block-tables)
+- [18.9 Speculative decoding](chapters/18-kv-caches-and-serving.md#189-speculative-decoding)
+- [18.10 What the practical establishes](chapters/18-kv-caches-and-serving.md#1810-what-the-practical-establishes)
+- [18.11 Exercises](chapters/18-kv-caches-and-serving.md#1811-exercises)
+- [18.12 Further reading](chapters/18-kv-caches-and-serving.md#1812-further-reading)
 
 ## Part VI. The surrounding system and its interpretation
 
@@ -212,11 +235,18 @@ The final part places the model inside retrieval and tool workflows, then examin
 
 - [19.1 A model is one component](chapters/19-retrieval-tools-and-compound-systems.md#191-a-model-is-one-component)
 - [19.2 Retrieval has its own pipeline](chapters/19-retrieval-tools-and-compound-systems.md#192-retrieval-has-its-own-pipeline)
-- [19.3 An evidence-bearing prompt](chapters/19-retrieval-tools-and-compound-systems.md#193-an-evidence-bearing-prompt)
-- [19.4 Evaluate components and end-to-end behavior](chapters/19-retrieval-tools-and-compound-systems.md#194-evaluate-components-and-end-to-end-behavior)
-- [19.5 The design decision](chapters/19-retrieval-tools-and-compound-systems.md#195-the-design-decision)
-- [19.6 Exercises](chapters/19-retrieval-tools-and-compound-systems.md#196-exercises)
-- [19.7 Further reading](chapters/19-retrieval-tools-and-compound-systems.md#197-further-reading)
+- [19.3 Dense retrieval: contrastive embeddings and two-stage ranking](chapters/19-retrieval-tools-and-compound-systems.md#193-dense-retrieval-contrastive-embeddings-and-two-stage-ranking)
+- [19.4 An evidence-bearing prompt](chapters/19-retrieval-tools-and-compound-systems.md#194-an-evidence-bearing-prompt)
+- [19.5 Evaluate components and end-to-end behavior](chapters/19-retrieval-tools-and-compound-systems.md#195-evaluate-components-and-end-to-end-behavior)
+- [19.6 From one tool call to an agent loop](chapters/19-retrieval-tools-and-compound-systems.md#196-from-one-tool-call-to-an-agent-loop)
+- [19.7 Describing tools: functions, schemas, and selection](chapters/19-retrieval-tools-and-compound-systems.md#197-describing-tools-functions-schemas-and-selection)
+- [19.8 MCP, the Model Context Protocol](chapters/19-retrieval-tools-and-compound-systems.md#198-mcp-the-model-context-protocol)
+- [19.9 Memory and context compaction](chapters/19-retrieval-tools-and-compound-systems.md#199-memory-and-context-compaction)
+- [19.10 Harnesses, coding agents, skills, and sub-agents](chapters/19-retrieval-tools-and-compound-systems.md#1910-harnesses-coding-agents-skills-and-sub-agents)
+- [19.11 Agent failure modes and guardrails](chapters/19-retrieval-tools-and-compound-systems.md#1911-agent-failure-modes-and-guardrails)
+- [19.12 The design decision](chapters/19-retrieval-tools-and-compound-systems.md#1912-the-design-decision)
+- [19.13 Exercises](chapters/19-retrieval-tools-and-compound-systems.md#1913-exercises)
+- [19.14 Further reading](chapters/19-retrieval-tools-and-compound-systems.md#1914-further-reading)
 
 ### [20. Interpretability and the capstone](chapters/20-interpretability-and-the-capstone.md)
 
@@ -231,7 +261,7 @@ The final part places the model inside retrieval and tool workflows, then examin
 
 ## Practical sequence
 
-The [practical index](practicals/README.md#practical-index) connects the reading to twelve exercises. P01 establishes the text representation; P02 and P03 expose the numerical mechanisms; P04 reads the complete decoder; P05 and P06 train and evaluate it. P07 to P10 investigate precision, adaptation objectives, and quantization. P11 verifies cached inference, and P12 develops the surrounding evidence and system boundary.
+The [practical index](practicals/README.md#practical-index) connects the reading to twelve exercises. P01 establishes the text representation; P02 and P03 expose the numerical mechanisms; P04 reads the complete decoder; P05 and P06 train and evaluate it. P07 to P10 investigate precision, adaptation objectives, and quantization. P11 verifies cached inference, and P12 develops the surrounding evidence and system boundary, including a toy agent harness.
 
 The BPE tokenizer exercise remains separate from the fixed-byte decoder checkpoint. Changing the tokenizer requires a compatible vocabulary and model; it is not an interchangeable preprocessing switch.
 

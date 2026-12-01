@@ -18,7 +18,7 @@ python practicals/scripts/tiny_decoder.py --evaluate --checkpoint ~/llm-data/che
 python practicals/scripts/tiny_decoder.py --evaluate --checkpoint ~/llm-data/checkpoints/byte-b.pt --text ~/ml-data/nanoGPT/data/shakespeare_char/input.txt --max-eval-windows 32 --device cpu
 ```
 
-Record scored tokens, window count, natural-log NLL per byte, and the context-reset protocol. The code refuses a different corpus fingerprint. Explain why this protects one experiment identity without proving that the data is uncontaminated.
+Record scored tokens, window count, natural-log negative log-likelihood (NLL) per byte, and the context-reset protocol. The code refuses a different corpus fingerprint. Explain why this protects one experiment identity without proving that the data is uncontaminated.
 
 ## 3. Variation and qualitative checks
 
@@ -32,6 +32,10 @@ Create a synthetic set of examples for a proposed downstream task. Name the inpu
 
 Work one unequal-batch token-loss aggregation on paper. State how a changed tokenizer or rolling-context evaluator would change the unit/question before comparing another number.
 
+
+## 6. Agreement and pass@k on paper
+
+Work two synthetic calculations from [Sections 12.6 and 12.7](../chapters/12-evaluating-models-and-experiments.md#126-human-ratings-need-an-agreement-baseline). First, invent a pass/fail table for two raters on 20 items, compute raw agreement, chance agreement, and Cohen's kappa, and change one cell to see how much kappa moves. Second, for n = 10 samples, compute pass@k for k = 1, 3, and 5 at c = 1 and c = 5 with the estimator 1 - C(n-c, k) / C(n, k), using `math.comb` in a Python shell. State which budget each pass@k value describes. These are arithmetic exercises on invented counts, not measurements.
 
 ## Evidence to keep
 
