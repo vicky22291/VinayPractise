@@ -60,7 +60,7 @@ S14 splits a request's latency into queueing behind other requests, prefill, and
 
 Infrastructure teams watch TTFT and TPOT and set budgets on them, with a cost budget alongside [S14 1:15:48 to 1:16:22]. Prices follow the same split. Output tokens cost about five times input tokens "empirically", though no law fixes the ratio [S14 1:15:17 to 1:15:28]. Input that hits a provider's cache costs about one tenth of fresh input [S14 1:23:35 to 1:24:25].
 
-The roofline of Section 13.9 explains the asymmetry. Decoding one token for one sequence multiplies each weight once, about 1 FLOP per byte, far below a ridge of hundreds or thousands of FLOPs per byte. Prefill of a long prompt reuses each weight read across thousands of positions and can sit above the ridge [S14 1:21:42 to 1:22:20]. Worked arithmetic, lower bound only: S14's 100-billion-parameter model at 2 bytes per parameter holds 200 GB of weights in HBM (high-bandwidth memory). If one decode step must stream all of them at S14's order of 1 TB/s, the step takes at least 200 / 1,000 = 0.2 s, whatever the compute peak. Real deployments split such a model across devices, so this is an illustration of the bound, not a measurement.
+The roofline of Section 13.8 explains the asymmetry. Decoding one token for one sequence multiplies each weight once, about 1 FLOP per byte, far below a ridge of hundreds or thousands of FLOPs per byte. Prefill of a long prompt reuses each weight read across thousands of positions and can sit above the ridge [S14 1:21:42 to 1:22:20]. Worked arithmetic, lower bound only: S14's 100-billion-parameter model at 2 bytes per parameter holds 200 GB of weights in HBM (high-bandwidth memory). If one decode step must stream all of them at S14's order of 1 TB/s, the step takes at least 200 / 1,000 = 0.2 s, whatever the compute peak. Real deployments split such a model across devices, so this is an illustration of the bound, not a measurement.
 
 Batching is the main lever. When B sequences decode together, one weight read serves B rows, so arithmetic intensity grows roughly in proportion to B while it stays below the ridge. The KV cache does not amortize this way, because each sequence reads its own keys and values. S19 makes the consequence concrete. The cache of one long sequence can fill most of a graphics processing unit's (GPU's) memory, or you "can save like 10 sequences or maybe 100 sequences", which caps the batch and keeps decode memory-bound [S19 5:46 to 7:16]. Sections 18.5 to 18.9 attack that cap.
 
@@ -224,7 +224,7 @@ Worked arithmetic:
 | 0.8 | 4 | 0.05 | 3.36 | about 2.8x |
 | 0.5 | 8 | 0.05 | 2.00 | about 1.4x |
 
-The 0.7 row uses the acceptance rate from the table above. A long draft with low acceptance mostly buys wasted work. The method pays because decode is memory-bound. Verifying k + 1 positions reads the weights once, the same bytes as decoding one token, so the extra FLOPs are nearly free until the pass approaches the ridge of Section 13.9.
+The 0.7 row uses the acceptance rate from the table above. A long draft with low acceptance mostly buys wasted work. The method pays because decode is memory-bound. Verifying k + 1 positions reads the weights once, the same bytes as decoding one token, so the extra FLOPs are nearly free until the pass approaches the ridge of Section 13.8.
 
 ```mermaid
 %% One speculative decoding round: draft k tokens, verify in one target pass, accept a prefix, resample on rejection.

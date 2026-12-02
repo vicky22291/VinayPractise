@@ -37,21 +37,17 @@ A cast changes stored numerical representation. Mixed-precision execution, integ
 
 ## 13.3 Activation memory and gradient accumulation
 
-Activation checkpointing saves fewer intermediate tensors and recomputes selected forward operations during backward. It trades additional computation for lower retained activation memory. Efficient attention kernels improve how attention is calculated and stored, often avoiding an explicit full score matrix. They need not change the mathematical attention function. Section 13.10 derives one such kernel, FlashAttention.
+Activation checkpointing saves fewer intermediate tensors and recomputes selected forward operations during backward. It trades additional computation for lower retained activation memory. Efficient attention kernels improve how attention is calculated and stored, often avoiding an explicit full score matrix. They need not change the mathematical attention function. Section 13.9 derives one such kernel, FlashAttention.
 
 Gradient accumulation reduces the microbatch that must be present at once while combining several gradients into one optimizer update. It does not reduce the total examples or tokens in the chosen effective batch. Correct supervised-token weighting is still necessary. It can also change throughput, so compare wall time and token counts rather than only whether the run fits.
 
 A synthetic memory ledger should list parameter dtype, gradient dtype, optimizer copies, approximate activation axes, and the sequence/batch settings. Validate that ledger against the actual runtime before making a deployment claim.
 
-## 13.4 Data parallelism and sharding
+## 13.4 Why one device is not enough
 
-Ordinary data parallel training replicates the model across devices, divides examples, and synchronizes gradients. Sharded optimizers and fully sharded data parallel systems partition some parameter, gradient, or optimizer state. Tensor and pipeline parallelism divide model computation in other ways. Each method introduces communication and scheduling choices. Sections 13.6 to 13.8 work through each method with memory and communication arithmetic.
+*Second pass.* Sections 13.4 to 13.7 need several devices, and our local decoder implements none of these distributed systems. On a first reading, skim them and continue at Section 13.8. Their place in the course is conceptual: understand what state is replicated or partitioned, when communication occurs, and which failure and restart state must be saved. Reading a distributed-memory estimate is not the same as having tested a distributed training job.
 
-Our local decoder implements none of these distributed systems. Their place in the course is conceptual: understand what state is replicated or partitioned, when communication occurs, and which failure/restart state must be saved. Reading a distributed-memory estimate is not the same as having tested a distributed training job.
-
-## 13.5 Why one device is not enough
-
-Sections 13.5 to 13.10 follow S14, the latest CME295 lecture on LLM (large language model) systems, plus the CS229 attention-variants lecture S19 for mixture of experts. S14 opens with a short calculation [S14 6:48 to 7:47]. Its example GPU (graphics processing unit), NVIDIA's H200, has 141 GB of memory. A model with 100 billion parameters stored in FP16, at 2 bytes per parameter, needs 200 GB for its weights alone. The weights do not fit before training adds activations, gradients, and optimizer states [S14 8:12 to 8:19]. Activations grow with model size, sequence length, and batch size [S14 52:30 to 53:16]. S14 then asks two questions that organize the rest of this chapter: how do we make the model fit, and how do we make it fast [S14 8:58 to 9:05]?
+Sections 13.4 to 13.9 follow S14, the latest CME295 lecture on LLM (large language model) systems, plus the CS229 attention-variants lecture S19 for mixture of experts. S14 opens with a short calculation [S14 6:48 to 7:47]. Its example GPU (graphics processing unit), NVIDIA's H200, has 141 GB of memory. A model with 100 billion parameters stored in FP16, at 2 bytes per parameter, needs 200 GB for its weights alone. The weights do not fit before training adds activations, gradients, and optimizer states [S14 8:12 to 8:19]. Activations grow with model size, sequence length, and batch size [S14 52:30 to 53:16]. S14 then asks two questions that organize the rest of this chapter: how do we make the model fit, and how do we make it fast [S14 8:58 to 9:05]?
 
 *Authored ledger.* S14 gives only the 2-byte weight figure. One common mixed-precision Adam accounting adds the rest per parameter:
 
@@ -66,13 +62,13 @@ Sections 13.5 to 13.10 follow S14, the latest CME295 lecture on LLM (large langu
 
 Worked arithmetic: 100 billion parameters x 16 bytes = 1,600 GB of state. 1,600 / 141 is about 11.3, so even perfect sharding needs at least 12 such GPUs before a single activation is stored. Section 13.1's FP32 ledger also reached 16 bytes per parameter, by a different route. Always rebuild the ledger for the actual implementation.
 
-## 13.6 Data parallelism, ZeRO stages, and FSDP
+## 13.5 Data parallelism, ZeRO stages, and FSDP
 
 Data parallelism splits the batch. Each device runs forward and backward on its own slice, then the devices synchronize gradients before the update [S14 54:41 to 57:06]. Plain data parallelism keeps a full copy of parameters, gradients, and optimizer state on every device. That is a lot of redundant memory [S14 55:11 to 55:30].
 
 ZeRO (Zero Redundancy Optimizer) removes the duplicates by partitioning them across devices. S14 lists what can be sharded in order: optimizer state, then gradients, then parameters [S14 55:42 to 56:10]. When a device needs parameters it does not hold, it fetches them from the others. That adds communication; it "is not a free lunch" [S14 56:14 to 56:42]. ZeRO is still data parallelism, not model parallelism, because each device computes the full model on its own sub-batch [S14 58:06 to 59:49]. What travels is state, not activations: gradients are still reduced across devices, and with parameters sharded (ZeRO-3) each layer's parameters are also gathered just before that layer runs. The fetches cost time, but the choice is "between not being able to train it versus training it slowly" [S14 1:00:00 to 1:00:17].
 
-The three cumulative stages are usually called ZeRO-1, ZeRO-2, and ZeRO-3. S14 names only ZeRO-3 [S14 1:09:10]. Worked arithmetic for S14's 100-billion-parameter model with the 16-byte ledger of Section 13.5, on D devices:
+The three cumulative stages are usually called ZeRO-1, ZeRO-2, and ZeRO-3. S14 names only ZeRO-3 [S14 1:09:10]. Worked arithmetic for S14's 100-billion-parameter model with the 16-byte ledger of Section 13.4, on D devices:
 
 | Scheme | Bytes per parameter on each device | D = 8 | D = 64 |
 |---|---|---|---|
@@ -105,7 +101,7 @@ flowchart LR
 
 The red step is the bottleneck. Every layer waits for its parameters to arrive unless the gather for the next layer overlaps with the current layer's compute.
 
-## 13.7 Tensor, pipeline, and context parallelism
+## 13.6 Tensor, pipeline, and context parallelism
 
 Data parallelism splits the batch. The next three methods split the model or the sequence.
 
@@ -124,7 +120,7 @@ More micro-batches shrink the bubble, but each in-flight micro-batch holds activ
 
 **Context parallelism** splits along the sequence. Each device keeps a group of queries and passes keys and values to its neighbor, so every query eventually meets every key [S14 1:04:12 to 1:06:05]. S14's example has two devices and two tokens. Each device first attends with its local key and value, then the devices swap keys and values and repeat.
 
-S14 counts five dimensions of parallelism: data, tensor, pipeline, context, and expert. Section 13.8 covers the expert dimension. Nothing prevents mixing them. The costs are underused devices, GPUs rented at a price per hour, and communication [S14 1:08:09 to 1:09:21].
+S14 counts five dimensions of parallelism: data, tensor, pipeline, context, and expert. Section 13.7 covers the expert dimension. Nothing prevents mixing them. The costs are underused devices, GPUs rented at a price per hour, and communication [S14 1:08:09 to 1:09:21].
 
 ```mermaid
 %% The five parallelism dimensions in S14: what each one splits and what it must communicate.
@@ -144,9 +140,9 @@ flowchart LR
     classDef critical fill:#fee2e2,stroke:#dc2626,stroke-width:4px,color:#111
 ```
 
-*Worked memory-per-GPU example (authored arithmetic).* Take S14's 100-billion-parameter model with the 16-byte ledger, 1,600 GB of state. Use tensor parallel size 8 and pipeline parallel size 4, so 32 GPUs each hold 1/32 of every stored tensor. That is 1,600 / 32 = 50 GB of state per GPU, leaving 91 GB of a 141 GB device for activations and buffers. Now add data parallel size 2: two copies of that 32-GPU group, 64 GPUs in total. Per-GPU state stays at 50 GB, because data parallelism replicates. Adding ZeRO-1 across the two copies shards the 12 optimizer bytes, giving 2 + 2 + 12/2 = 10 bytes per parameter. That is 100 billion x 10 / 32 = 31.25 GB per GPU. The same 64 GPUs as ZeRO-3 in Section 13.6 hold more state per device, 31.25 GB against 25 GB. In exchange, the traffic moves from per-layer parameter gathers to activations and in-layer all-reduces.
+*Worked memory-per-GPU example (authored arithmetic).* Take S14's 100-billion-parameter model with the 16-byte ledger, 1,600 GB of state. Use tensor parallel size 8 and pipeline parallel size 4, so 32 GPUs each hold 1/32 of every stored tensor. That is 1,600 / 32 = 50 GB of state per GPU, leaving 91 GB of a 141 GB device for activations and buffers. Now add data parallel size 2: two copies of that 32-GPU group, 64 GPUs in total. Per-GPU state stays at 50 GB, because data parallelism replicates. Adding ZeRO-1 across the two copies shards the 12 optimizer bytes, giving 2 + 2 + 12/2 = 10 bytes per parameter. That is 100 billion x 10 / 32 = 31.25 GB per GPU. The same 64 GPUs as ZeRO-3 in Section 13.5 hold more state per device, 31.25 GB against 25 GB. In exchange, the traffic moves from per-layer parameter gathers to activations and in-layer all-reduces.
 
-## 13.8 Mixture of experts and expert parallelism
+## 13.7 Mixture of experts and expert parallelism
 
 Scaling a dense layer is expensive. Doubling the width d of a d by d layer multiplies its weights and multiply-adds by 4, since (2d)^2 = 4d^2. A mixture-of-experts (MoE) layer replaces the single feed-forward block with m experts, each its own feed-forward network, and a router [S19 32:53 to 35:35]. S19 writes the routing step for a hidden vector h [S19 42:09 to 45:57]:
 
@@ -165,7 +161,7 @@ The trade is compute for memory. All 128 experts stay resident, so memory follow
 
 **Expert parallelism** places experts on different devices. After attention, each token is sent to the device that holds its chosen expert, processed, and sent back [S14 1:07:00 to 1:07:44]. *Authored note:* that is an all-to-all exchange in each direction for every MoE layer. Uneven routing leaves some devices idle, which is the systems reason for load balancing [S19 48:12 to 48:28].
 
-## 13.9 The roofline model and arithmetic intensity
+## 13.8 The roofline model and arithmetic intensity
 
 S14 defines three hardware quantities [S14 1:16:47 to 1:17:42]:
 
@@ -208,7 +204,7 @@ flowchart TD
     classDef decision fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#111
 ```
 
-## 13.10 FlashAttention: tiling to save memory traffic
+## 13.9 FlashAttention: tiling to save memory traffic
 
 Attention compares every query with every key, so for n tokens it forms an n by n score matrix. At 1,000 tokens that is 1,000 x 1,000 = 1 million entries, and sequences can reach tens of thousands of tokens [S14 10:39 to 11:09]. Worked arithmetic: at 32,768 tokens the matrix has 1,073,741,824 entries, 2 GiB at 2 bytes per entry, for one head in one layer.
 
@@ -262,27 +258,27 @@ flowchart LR
     classDef critical fill:#fee2e2,stroke:#dc2626,stroke-width:4px,color:#111
 ```
 
-## 13.11 Scaling laws and compute budgets
+## 13.10 Scaling laws and compute budgets
 
 For many dense transformer training estimates, C approximately equals 6ND is a useful rough FLOP model, where N is parameter count and D is the number of training tokens. It assumes a particular accounting of forward and backward work and suppresses details such as sequence-dependent attention, embeddings, hardware utilization, and optimizer overhead.
 
-A compute-optimal allocation balances model size and data for a specified family, training recipe, and objective. It is not a universal instruction to use one fixed tokens-per-parameter ratio. Inference cost and repeated deployment use can change the economically useful training choice. Mixture-of-experts models further separate total parameters from the active parameter path for a token, while routing and communication add costs (Section 13.8).
+A compute-optimal allocation balances model size and data for a specified family, training recipe, and objective. It is not a universal instruction to use one fixed tokens-per-parameter ratio. Inference cost and repeated deployment use can change the economically useful training choice. Mixture-of-experts models further separate total parameters from the active parameter path for a token, while routing and communication add costs (Section 13.7).
 
 The next chapter adapts a pretrained checkpoint to instructions. The trade-off of efficiency methods is that the system becomes less transparent. Keep a simple baseline and an explicit resource ledger so a smaller allocation or shorter timer does not conceal changed training semantics or degraded quality.
 
-## 13.12 Exercises
+## 13.11 Exercises
 
 Work through [Practical 07: Precision and training memory](../practicals/07-precision-and-training-memory.md) at the checkpoint specified there. These are authored exercises; their empirical outcomes are not reference lecture results.
 
 1. Why is a checkpoint file size insufficient to estimate training memory?
 2. Which resource does activation checkpointing save, and what does it spend?
 3. Which assumptions make a FLOP estimate different from a wall-time claim?
-4. A synthetic 40-billion-parameter model uses the 16-byte ledger of Section 13.5 on 16 devices. Compute per-device state for plain data parallelism and for ZeRO stages 1, 2, and 3. Which stage first fits under 141 GB, and what extra communication does it add?
-5. A pipeline has 8 stages. Under the (p - 1) / (m + p - 1) model, how many micro-batches keep the bubble below 10 percent? What memory cost grows as m grows?
+4. *Second pass.* A synthetic 40-billion-parameter model uses the 16-byte ledger of Section 13.4 on 16 devices. Compute per-device state for plain data parallelism and for ZeRO stages 1, 2, and 3. Which stage first fits under 141 GB, and what extra communication does it add?
+5. *Second pass.* A pipeline has 8 stages. Under the (p - 1) / (m + p - 1) model, how many micro-batches keep the bubble below 10 percent? What memory cost grows as m grows?
 6. Compute the arithmetic intensity of an 8,192 by 8,192 two-byte weight matrix applied to 64 rows at once. Is it above or below a 1,000 FLOPs per byte ridge? What does that imply for batching decode requests?
-7. Redo the online softmax of Section 13.10 for s = (2, 0, 4) and v = (1, 2, 3), and check it against the direct formula. Then explain why FlashAttention can do more FLOPs yet finish sooner.
+7. Redo the online softmax of Section 13.9 for s = (2, 0, 4) and v = (1, 2, 3), and check it against the direct formula. Then explain why FlashAttention can do more FLOPs yet finish sooner.
 
-## 13.13 Further reading
+## 13.12 Further reading
 
 Read the assigned sections of **S14, S19, S09, S02, S04** in [the source map](../sources.md#chapter-reading-map).
 

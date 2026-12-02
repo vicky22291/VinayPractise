@@ -52,7 +52,7 @@ The lab loop becomes four blocks: framing, baseline, one change, write-up.
 - **A after M4.** It needs every M4 lab (19 to 27) plus labs 03, 09 and 10. In the interview-track order it comes right after lab 27, with the timed mock. At 3 sessions a week it starts in about week 9.
 - **B and C after M7,** in either order. B builds on labs 16, 20 and 26. C builds on labs 04, 12, 14, 15 and 40.
 - **D after M5,** or as soon as labs 05, 13, 18, 23, 25 and 33 are done. It builds on labs 05 and 33 (the ratings model), 13 (candidates, then a ranker), 18 (k-means hygiene), 23 (propensity weights) and 25 (A/B power), and ends with a timed mock.
-- **Pace.** At 3 sessions a week the 40 labs take about 13.5 weeks and the 16 capstone sessions about 5.5 more, about 19 weeks in all, plus about 3 hours a week of borrowed video as second contacts. Labs 30, 38 and 39 need their videos before the lab (2 evenings each), so put them in lighter weeks.
+- **Pace.** At 3 sessions a week the 52 labs take about 17.5 weeks and the 16 capstone sessions about 5.5 more, about 23 weeks in all, plus about 3 hours a week of borrowed video as second contacts. Labs 30, 38 and 39 need their videos before the lab (2 evenings each), so put them in lighter weeks.
 - Open a capstone file only after its labs. The sessions assume their debriefs.
 
 ## Links

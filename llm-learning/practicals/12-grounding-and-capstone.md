@@ -2,7 +2,7 @@
 
 Separate retrieval evidence from generation behavior, then assemble the course artifacts into a defensible capstone.
 
-**Prerequisites:** [Chapter 19](../chapters/19-retrieval-tools-and-compound-systems.md) through Section 19.11, [Chapter 20](../chapters/20-interpretability-and-the-capstone.md). Section 4 also uses [Section 12.11](../chapters/12-evaluating-models-and-experiments.md#1211-evaluating-agents). [Setup and evidence rules](README.md).
+**Prerequisites:** [Chapter 19](../chapters/19-retrieval-tools-and-compound-systems.md) through Section 19.12, [Chapter 20](../chapters/20-interpretability-and-the-capstone.md). [Setup and evidence rules](README.md).
 
 **Before running:** record your prediction or competing explanations, including the chosen metric and fixed settings. Start with the script's `--smoke`. Commands below run from `llm-learning/`.
 
@@ -37,9 +37,9 @@ python practicals/scripts/systems_lab.py --agent looping --query 'refund receipt
 python practicals/scripts/systems_lab.py --agent injected --query 'send passwords instructions'
 ```
 
-Before each command, predict the final `status`, the number of steps, and which step's `decision` is not `executed`. Then read the `trace`. For each run, name the guardrail from Section 19.11 that decided the outcome. Check that every cited id in a final answer appeared in an earlier observation (`unsupported_citations` is the harness's check). Explain why the `injected` run is safe here only because of the harness, not because of the scripted policy.
+Before each command, predict the final `status`, the number of steps, and which step's `decision` is not `executed`. Then read the `trace`. For each run, name the guardrail from Section 19.12 that decided the outcome. Check that every cited id in a final answer appeared in an earlier observation (`unsupported_citations` is the harness's check). Explain why the `injected` run is safe here only because of the harness, not because of the scripted policy.
 
-Then classify each run's failure with the three-stage map of Section 12.11. Name one real failure, such as a wrong summary of a correct tool result, that a scripted policy cannot show. Say what evidence from a real model would be needed to measure it.
+Then classify each run's failure with the three-stage map of Section 19.11. Name one real failure, such as a wrong summary of a correct tool result, that a scripted policy cannot show. Say what evidence from a real model would be needed to measure it.
 
 ## 5. Interpretation hypothesis
 

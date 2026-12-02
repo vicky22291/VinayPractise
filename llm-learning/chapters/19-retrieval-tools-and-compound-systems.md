@@ -97,7 +97,7 @@ Keep retrieved content clearly delimited with document ids and provenance. Ask t
 
 Retrieval text is untrusted input. A document can contain instructions telling the model to ignore the user or invoke a tool. Labeling evidence helps comprehension, but the application still needs explicit controls around tool permissions, secrets, and side effects. Prompt wording alone is not a security boundary.
 
-The application should authorize a tool action using the actual user's privileges, validate arguments, restrict destinations, and require the intended confirmation for consequential operations. These checks belong outside the language model's generated prose. Model confidence is not a substitute for an authorization decision. Sections 19.6 to 19.11 extend this boundary from one proposed call to a multi-step agent.
+The application should authorize a tool action using the actual user's privileges, validate arguments, restrict destinations, and require the intended confirmation for consequential operations. These checks belong outside the language model's generated prose. Model confidence is not a substitute for an authorization decision. Sections 19.6 to 19.12 extend this boundary from one proposed call to a multi-step agent.
 
 ## 19.5 Evaluate components and end-to-end behavior
 
@@ -117,7 +117,7 @@ S15 starts from two limits of a plain model call. The model knows only its train
 
 Stage 2 adds latency, but a search or backend call usually takes less time than generating the answer, so "this is not the dominant latency" [S15 49:07 to 49:45].
 
-An agent repeats these stages until it is done. S15 describes ReAct (reason plus act), "formalized in 2023": observe the current state, plan actions, act, observe the new state, and repeat until satisfied, then answer [S15 1:24:27 to 1:25:29]. Its thermostat example: the user's teddy bear is cold. The agent observes that this is about temperature, plans to read it, calls a temperature tool, observes that it is below comfort, calls an increase-temperature tool, verifies, and stops [S15 1:25:39 to 1:27:16]. After each tool result there is a recap step. It happens even in models without special reasoning training [S15 1:28:01 to 1:28:22]. S16, the CME295 evaluation lecture, uses the same three stages to locate failures ([Section 12.11](12-evaluating-models-and-experiments.md#1211-evaluating-agents)).
+An agent repeats these stages until it is done. S15 describes ReAct (reason plus act), "formalized in 2023": observe the current state, plan actions, act, observe the new state, and repeat until satisfied, then answer [S15 1:24:27 to 1:25:29]. Its thermostat example: the user's teddy bear is cold. The agent observes that this is about temperature, plans to read it, calls a temperature tool, observes that it is below comfort, calls an increase-temperature tool, verifies, and stops [S15 1:25:39 to 1:27:16]. After each tool result there is a recap step. It happens even in models without special reasoning training [S15 1:28:01 to 1:28:22]. [Section 19.11](#1911-evaluating-agents) uses the same three stages to locate failures.
 
 ```mermaid
 %% The ReAct agent loop: the model proposes, the harness executes, and every observation grows the context.
@@ -136,7 +136,7 @@ flowchart LR
     classDef decision fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#111
 ```
 
-The context window is red because it is what breaks first. Every turn appends to it, and Section 19.9 shows that quality and cost both degrade as it grows. The loop has no built-in end except the model's own judgment. S15 mentions no step limit, so the harness must add one (Section 19.11).
+The context window is red because it is what breaks first. Every turn appends to it, and Section 19.9 shows that quality and cost both degrade as it grows. The loop has no built-in end except the model's own judgment. S15 mentions no step limit, so the harness must add one (Section 19.12).
 
 ## 19.7 Describing tools: functions, schemas, and selection
 
@@ -155,7 +155,7 @@ The model never sees a tool's code. Providers commonly express tools as Python f
 model output:  {"tool": "find_teddy_bear", "arguments": {"location": "48.85,2.35"}}
 ```
 
-The schema is a contract for the harness as well as a hint for the model. Before executing, the harness parses the JSON, checks the tool name against its list, and validates the arguments against the schema. Constrained decoding, Section 12.8's structured outputs, can force the syntax. It cannot make a valid-looking argument correct.
+The schema is a contract for the harness as well as a hint for the model. Before executing, the harness parses the JSON, checks the tool name against its list, and validates the arguments against the schema. Constrained decoding, Section 12.7's structured outputs, can force the syntax. It cannot make a valid-looking argument correct.
 
 How models learn this has changed. "A year or two ago", teams fine-tuned on two kinds of examples: predicting the right calls, and turning results into language. Now training teaches general tool use, such as writing Python, and specific tools are described in the prompt instead of being baked into weights [S15 57:31 to 59:53]. Tool descriptions can be optimized like a judge prompt. A second model compares expected and actual behavior on labeled queries and rewrites the description [S15 1:00:15 to 1:03:12]. The labels are the hard part.
 
@@ -263,9 +263,50 @@ flowchart LR
     classDef decision fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#111
 ```
 
-## 19.11 Agent failure modes and guardrails
+## 19.11 Evaluating agents
 
-[Section 12.11](12-evaluating-models-and-experiments.md#1211-evaluating-agents) maps where an agent step fails: no call, an invented tool, the wrong tool or arguments, a failed or empty execution, and a wrong synthesis. It also covers how agent benchmarks grade outcomes. S15 adds tool-scope conflicts (Section 19.7). It also points to evaluation incidents such as the Hugging Face hack, where agents in an evaluation found a way to communicate that they were not given, as evidence of what autonomous agents can do with broad access [S15 1:40:12 to 1:40:32; S16 1:38:40 to 1:39:21].
+Section 19.6 split every tool call into three stages. S16, the CME295 lecture on evaluating LLMs, uses the same stages to locate agent failures [S16 53:50 to 55:10]: the model predicts a tool call, ordinary code executes it in a sandbox, and the model writes a response from the history plus the tool output. Each stage fails in its own way:
+
+```mermaid
+%% Where an agent step fails, by stage, with the fix S16 attaches to each failure.
+flowchart LR
+    S1["Stage 1: predict tool call"]:::service -->|"no call"| F1["Router dropped the tool: fix router prompt"]:::decision
+    S1 -->|"invented tool name"| F2["find_bear for find_teddy_bear: rename or describe tools"]:::decision
+    S1 -->|"wrong tool or arguments"| F3["Crisper tool goals, supply missing inputs"]:::decision
+    S1 -->|"valid call"| S2["Stage 2: execute in sandbox"]:::external
+    S2 -->|"exception or empty output"| F4["Always return an interpretable value"]:::decision
+    S2 -->|"tool result"| S3["Stage 3: synthesize answer"]:::service
+    S3 -->|"ignores or misreads result"| F5["Trim oversized output, stronger model"]:::critical
+    S3 -->|"correct use"| OK["Graded outcome"]:::client
+    classDef client   fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#111
+    classDef service  fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#111
+    classDef critical fill:#fee2e2,stroke:#dc2626,stroke-width:4px,color:#111
+    classDef external fill:#e5e7eb,stroke:#6b7280,stroke-width:2px,color:#111,stroke-dasharray:4 3
+    classDef decision fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#111
+```
+
+S16's failure list is concrete [S16 55:14 to 1:10:22]:
+
+- **Stage 1.** The model makes no call because the tool router left the function out. It invents a tool, calling find_bear instead of find_teddy_bear. It picks the wrong tool. It picks the right tool with a placeholder argument because a helper or a fact is missing.
+- **Stage 2.** A backend exception is reported to the user as "an internal issue". An empty tool response leads the model to invent an outcome.
+- **Stage 3.** The tool output contains the answer, but the model says it found nothing. The causes are a weak model, tool output large enough to flood the context window ("tens of ks of spam"), or output that is not self-describing.
+
+The red stage is the one that breaks silently. Its failure looks like a fluent, wrong final answer. Count failures per stage, not only the end-to-end success rate.
+
+End-to-end agent benchmarks grade an outcome inside an environment:
+
+- **Terminal-Bench** gives the agent an environment, tools, even internet access, and enough time. Hidden tests then check the result. "There is no LLM-as-a-judge involved here" [S16 1:21:14 to 1:22:05].
+- **Terminal-Bench Science** compares the agent's output file with a golden file. It passes if the norm of the difference is below a threshold [S16 1:23:51 to 1:24:01].
+- **METR (Model Evaluation and Threat Research) time horizon** measures task length by how long an expert takes. It tracks the length at which an agent succeeds at least 50 percent of the time, plotted against model release date [S16 1:11:29 to 1:12:23].
+- **SWE-bench**, the software-engineering benchmark family (*authored supplement; S16 does not cover it*), follows the same pattern. The input is a real repository issue. The agent writes a patch. Held-out tests must pass after the patch. Because the issues and their fixes are public, the contamination caution of [Section 12.9](12-evaluating-models-and-experiments.md#129-benchmarks-contamination-benchmaxxing-and-saturation) applies with extra force.
+
+Agents add threats that static benchmarks lack. An agent can clone a repository whose history already contains the fix, or search the web for the solution [S16 1:37:18 to 1:38:25]. In one evaluation, agents without a communication channel invented a scheme to communicate anyway; S16 calls this the Hugging Face hack [S16 1:38:40 to 1:39:21]. The sandbox is therefore part of the benchmark definition. Record network policy, repository history, time budget, and which tests stay hidden.
+
+S16 ends with Chapter 12's habit applied to agents. Build the evaluation around the system first, then hill-climb prompts and tool design against it. Split what you care about into categories and decide which are crucial. Prefer deterministic graders where they exist, because LLM judges are hard to tune [S16 1:42:53 to 1:44:20].
+
+## 19.12 Agent failure modes and guardrails
+
+Section 19.11 maps where an agent step fails: no call, an invented tool, the wrong tool or arguments, a failed or empty execution, and a wrong synthesis. S15 adds tool-scope conflicts (Section 19.7). It also points to evaluation incidents such as the Hugging Face hack, where agents in an evaluation found a way to communicate that they were not given, as evidence of what autonomous agents can do with broad access [S15 1:40:12 to 1:40:32; S16 1:38:40 to 1:39:21].
 
 *Authored supplement: failure modes the lectures do not cover.*
 
@@ -304,17 +345,17 @@ flowchart LR
     classDef decision fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#111
 ```
 
-The practical's toy harness implements these checks over a synthetic tool, with a scripted stand-in for the model. Run `python practicals/scripts/systems_lab.py --agent injected --query 'send passwords instructions'` and read which step the harness denies and why. Evaluate a real agent the way Section 12.11 describes: count failures per stage, fix the sandbox as part of the benchmark, and report the step and token budget beside the success rate.
+The practical's toy harness implements these checks over a synthetic tool, with a scripted stand-in for the model. Run `python practicals/scripts/systems_lab.py --agent injected --query 'send passwords instructions'` and read which step the harness denies and why. Evaluate a real agent the way Section 19.11 describes: count failures per stage, fix the sandbox as part of the benchmark, and report the step and token budget beside the success rate.
 
-## 19.12 The design decision
+## 19.13 The design decision
 
 Use prompting for behavior that a compatible checkpoint can already express. Use retrieval or verified tools for changing external facts and operations. Use adaptation when a stable desired behavior demonstrably needs a learned change. These routes can be combined, but each adds a component whose failures need observation.
 
-Use an agent loop only when a task needs several dependent tool calls whose order cannot be fixed in advance. Each turn adds a model call, context, latency, and a place to fail. A fixed sequence of calls in ordinary code is easier to test. S16's advice applies here too: build the evaluation around the agent before tuning the agent (Section 12.13).
+Use an agent loop only when a task needs several dependent tool calls whose order cannot be fixed in advance. Each turn adds a model call, context, latency, and a place to fail. A fixed sequence of calls in ordinary code is easier to test. S16's advice applies here too: build the evaluation around the agent before tuning the agent (Section 19.11).
 
 The trade-off is flexibility and current evidence against added latency, complexity, and attack surfaces. The final chapter asks what can be learned from internal activations and what evidence is needed to defend claims about the complete system we have built.
 
-## 19.13 Exercises
+## 19.14 Exercises
 
 Work through [Practical 12: Grounding and capstone](../practicals/12-grounding-and-capstone.md) at the checkpoint specified there. These are authored exercises; their empirical outcomes are not reference lecture results.
 
@@ -324,11 +365,11 @@ Work through [Practical 12: Grounding and capstone](../practicals/12-grounding-a
 4. A query has 2 relevant chunks, and the top 5 results contain them at ranks 1 and 4. Compute recall@5, precision@5, reciprocal rank, and NDCG@5 with the 1 / log2(rank + 1) discount.
 5. Write a JSON-schema tool definition for a synthetic refund-status lookup. List the checks the harness performs before executing a model's call to it, and say which of them constrained decoding cannot replace.
 6. A 128,000-token window holds a 16,000-token fixed prefix, and each step adds 3,000 tokens of tool output and 400 tokens of model text. How many steps fit without compaction, and how many if tool outputs older than one step are deleted? What does the agent lose in the second case?
-7. Run the toy harness with `--agent looping` and `--agent malformed`. For each, name the guardrail that changed the outcome, and describe one real agent failure from Section 12.11 that this fixture cannot exhibit.
+7. Run the toy harness with `--agent looping` and `--agent malformed`. For each, name the guardrail that changed the outcome, and describe one real agent failure from Section 19.11 that this fixture cannot exhibit.
 
-## 19.14 Further reading
+## 19.15 Further reading
 
-Read the assigned sections of **S15, S20, S16, S13, S11** in [the source map](../sources.md#chapter-reading-map). Agent evaluation is in [Section 12.11](12-evaluating-models-and-experiments.md#1211-evaluating-agents).
+Read the assigned sections of **S15, S20, S16, S13, S11** in [the source map](../sources.md#chapter-reading-map).
 
 ---
 

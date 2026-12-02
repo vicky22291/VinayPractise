@@ -35,7 +35,7 @@ Work one unequal-batch token-loss aggregation on paper. State how a changed toke
 
 ## 6. Agreement and pass@k on paper
 
-Work two synthetic calculations from [Sections 12.6 and 12.7](../chapters/12-evaluating-models-and-experiments.md#126-human-ratings-need-an-agreement-baseline). First, invent a pass/fail table for two raters on 20 items, compute raw agreement, chance agreement, and Cohen's kappa, and change one cell to see how much kappa moves. Second, for n = 10 samples, compute pass@k for k = 1, 3, and 5 at c = 1 and c = 5 with the estimator 1 - C(n-c, k) / C(n, k), using `math.comb` in a Python shell. State which budget each pass@k value describes. These are arithmetic exercises on invented counts, not measurements.
+Work two synthetic calculations from [Sections 12.5 and 12.6](../chapters/12-evaluating-models-and-experiments.md#125-human-ratings-need-an-agreement-baseline). First, invent a pass/fail table for two raters on 20 items, compute raw agreement, chance agreement, and Cohen's kappa, and change one cell to see how much kappa moves. Second, for n = 10 samples, compute pass@k for k = 1, 3, and 5 at c = 1 and c = 5 with the estimator 1 - C(n-c, k) / C(n, k), using `math.comb` in a Python shell. State which budget each pass@k value describes. These are arithmetic exercises on invented counts, not measurements.
 
 ## Evidence to keep
 
