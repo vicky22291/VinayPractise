@@ -42,6 +42,12 @@ What lives in `answers/` (every file is a spoiler):
 
 ## 3. Session protocol and clock
 
+**Start from basics.** On `start from basics`, begin with the plain-Python linear regression example in chat. For a general request to start or continue, follow the [bottom-up path](README.md#bottom-up-path) unless the learner chooses a different path. If the learner has finished the warm-up or has lab progress, use the README's lab order and Status column to find the next unfinished lab. Otherwise, begin with the warm-up.
+
+In the warm-up, explain one idea and ask one small question per turn. Walk through what goes in, what the code computes, and what comes out. Introduce the error and weight update in separate steps. Wait for the learner to follow each step before moving on. Keep the warm-up in chat, outside the lab clock, with no imports, setup commands or lab files to read.
+
+When following the bottom-up path, introduce each lab with one sentence connecting it to a concept the learner has seen. Give one setup action at a time. When explaining code, start with the inputs and outputs of one relevant block. If the learner asks to slow down or says the code is overwhelming, return to a small example in chat. Keep lab predictions behind the spoiler gate and respect the no-AI blocks.
+
 On `start lab NN`:
 
 1. Run `date` and state the clock in wall time.
@@ -86,7 +92,7 @@ After the session (about 10 minutes, the same day, when the learner is ready):
 The card rules (types, a good card, boxes and due dates, the weekly sweep) sit at the top of `quiz-bank.md`.
 
 - At 0:00, ask three due cards from `quiz-bank.md`, one at a time. Misses first (cards whose last review was a miss), then oldest Due first. Never two from one lab. If fewer than three qualify, ask fewer.
-- Lab 01 starts with an empty bank: ask three items from the fastbook chapter 1 questionnaire.
+- If the bank is empty at lab 01, ask three items from the fastbook chapter 1 questionnaire.
 - The learner answers closed book. Then read that card's row in `answers/quiz-key.md` and grade it hit, partial or miss. Show the key only after the answer.
 - Update Box, Due and Log in `quiz-bank.md`.
 - At close, draft three cards: one M, one N, and one T or D. D comes every other lab, so alternate T and D from one close to the next. Start from the Card drafts block in the lab's answer file. The learner edits or replaces them in 3 minutes. Questions go to `quiz-bank.md`, keys to `answers/quiz-key.md`.
@@ -195,7 +201,7 @@ What a script prints:
 | `~/ml-data/models/lab22/` | lab 22 `--baseline` | lab 24 |
 | `~/ml-data/paystream/v1/` | `m4-production-ml-payments/scripts/paystream.py` | labs 19, 21, 23 |
 
-- If an artifact is missing, the reading lab prints the producer's command and exits 2. Run the producer's `--baseline`. Both lab orders in `README.md` run each producer first. The paystream data generates itself on first use.
+- If an artifact is missing, the reading lab prints the producer's command and exits 2. Run the producer's `--baseline`. The paths in `README.md` place each producer before the lab that reads its artifact. The paystream data generates itself on first use.
 - Licences: data stays in `~/ml-data/`. Never vendor a dataset or a GPL (GNU General Public License) file into the repo. nanoGPT (MIT licence) is fetched at run time.
 
 ## 12. Building or editing labs

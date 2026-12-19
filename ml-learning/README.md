@@ -2,8 +2,10 @@
 
 > 52 hands-on labs in the fast.ai style, one hour each, that teach what machine learning can do by predicting a result, running real code on this Mac, breaking it on purpose and rebuilding the key piece from memory. The AI writes the setup code; you do the thinking.
 
+**Start here.** Open Claude or Codex from `ml-learning/` and say `start from basics`. You'll start with one small Python example in chat. [Follow the bottom-up path](#bottom-up-path).
+
 ```mermaid
-%% Zoom-out: the 11 modules in the default order, with the capstone each one unlocks
+%% Zoom-out: the 11 modules in number order, with the capstone each one unlocks
 flowchart LR
     M1[M1 Whole game, labs 01 to 05]:::client -->|five working models| M2[M2 Do not fool yourself, 06 to 11]:::service
     M2 -->|honest evaluation| M3[M3 More of the map, 12 to 18]:::service
@@ -31,7 +33,7 @@ flowchart LR
 
 ## How a session runs
 
-Start a session with `cd ml-learning && claude`, then say `start lab NN`. [`CLAUDE.md`](CLAUDE.md) holds the rules the AI follows.
+From the parent folder, run `cd ml-learning && claude` or `cd ml-learning && codex`. Say `start from basics` for the warm-up, `continue the curriculum` for the next step, or `start lab NN` to pick a lab. Claude reads [`CLAUDE.md`](CLAUDE.md) and Codex reads [`AGENTS.md`](AGENTS.md).
 
 | Clock | Block | Minutes | You |
 |---|---|---|---|
@@ -94,7 +96,7 @@ Before each lab, run its `--download` and `--smoke` (the lab file's "Before the 
 
 | Module | What it covers | Labs |
 |---|---|---|
-| [M1. Whole game: five working models before any theory](m1-whole-game/README.md) | Ship an image classifier, a CPU service, a tabular model, a text model and a recommender, one per session, before opening any of them. | [01](m1-whole-game/labs/01-pet-breeds.md), [02](m1-whole-game/labs/02-ship-it.md), [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md), [04](m1-whole-game/labs/04-text-bag-of-words-vs-transformer.md), [05](m1-whole-game/labs/05-recommender-embeddings.md) |
+| [M1. Whole game: five working models](m1-whole-game/README.md) | Ship an image classifier, a CPU service, a tabular model, a text model and a recommender, one per session. | [01](m1-whole-game/labs/01-pet-breeds.md), [02](m1-whole-game/labs/02-ship-it.md), [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md), [04](m1-whole-game/labs/04-text-bag-of-words-vs-transformer.md), [05](m1-whole-game/labs/05-recommender-embeddings.md) |
 | [M2. Do not fool yourself: leakage, splits, metrics and error analysis](m2-dont-fool-yourself/README.md) | Catch the silent failures that raise a score instead of raising an error. | [06](m2-dont-fool-yourself/labs/06-leak-through-preprocessing.md), [07](m2-dont-fool-yourself/labs/07-post-outcome-leak.md), [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md), [09](m2-dont-fool-yourself/labs/09-metrics-for-rare-events.md), [10](m2-dont-fool-yourself/labs/10-random-vs-time-split.md), [11](m2-dont-fool-yourself/labs/11-error-analysis.md) |
 | [M3. More of the map: retrieval, ranking, LLM evals, forecasts, anomalies, clusters](m3-more-of-the-map/README.md) | See the rest of the problem types once, each with the baseline it must beat. | [12](m3-more-of-the-map/labs/12-lexical-vs-dense-retrieval.md), [13](m3-more-of-the-map/labs/13-two-stage-retrieval-and-ranking.md), [14](m3-more-of-the-map/labs/14-llm-judge.md), [15](m3-more-of-the-map/labs/15-llm-in-production.md), [16](m3-more-of-the-map/labs/16-forecast-demand.md), [17](m3-more-of-the-map/labs/17-anomaly-windows.md), [18](m3-more-of-the-map/labs/18-clustering-hygiene.md) |
 | [M4. Production ML for payments risk](m4-production-ml-payments/README.md) | One payments model lifecycle: as-of features, skew, late labels, thresholds, the decline blind spot, shadow, experiments, drift, then an audit of AI-written code. | [19](m4-production-ml-payments/labs/19-as-of-features.md), [20](m4-production-ml-payments/labs/20-training-serving-skew.md), [21](m4-production-ml-payments/labs/21-delayed-labels.md), [22](m4-production-ml-payments/labs/22-calibration-and-thresholds.md), [23](m4-production-ml-payments/labs/23-selective-labels-and-exploration.md), [24](m4-production-ml-payments/labs/24-shadow-challenger.md), [25](m4-production-ml-payments/labs/25-experiments-with-late-labels.md), [26](m4-production-ml-payments/labs/26-drift-monitoring.md), [27](m4-production-ml-payments/labs/27-audit-an-ai-written-pipeline.md) |
@@ -167,7 +169,8 @@ Compute is measured from the reference runs on this Mac. A precomputed step runs
 
 ## Which order
 
-- **Default:** number order. M1 to M4, Capstone A, M5, M6, M7, Capstones B and C, M8, M9, Capstone D, M10, then M11. Lab numbers match the order you do them in, so the calibration rows after labs 10, 20, 30, 40 and 50 come every 10 labs, and "Concepts come back" reads forward. Each new module still comes after the labs it builds on: M8 after labs 28, 29 and 18; M9 after M6 and lab 12; M10 after M5 and Capstone D; M11 after M6 and lab 39.
+- **Default.** Follow the [bottom-up path](#bottom-up-path) below.
+- **Number order.** M1 to M4, Capstone A, M5, M6, M7, Capstones B and C, M8, M9, Capstone D, M10, then M11. The calibration rows after labs 10, 20, 30, 40 and 50 come every 10 labs, and "Concepts come back" reads forward.
 - **Interview track** (for an ML design round within a few months; every lab still comes after the labs it reads from): [01](m1-whole-game/labs/01-pet-breeds.md), [03](m1-whole-game/labs/03-tabular-in-ten-minutes.md), [02](m1-whole-game/labs/02-ship-it.md), [04](m1-whole-game/labs/04-text-bag-of-words-vs-transformer.md), [05](m1-whole-game/labs/05-recommender-embeddings.md), [06](m2-dont-fool-yourself/labs/06-leak-through-preprocessing.md), [07](m2-dont-fool-yourself/labs/07-post-outcome-leak.md), [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md), [09](m2-dont-fool-yourself/labs/09-metrics-for-rare-events.md), [10](m2-dont-fool-yourself/labs/10-random-vs-time-split.md), [11](m2-dont-fool-yourself/labs/11-error-analysis.md), [19](m4-production-ml-payments/labs/19-as-of-features.md), [12](m3-more-of-the-map/labs/12-lexical-vs-dense-retrieval.md), [14](m3-more-of-the-map/labs/14-llm-judge.md), [15](m3-more-of-the-map/labs/15-llm-in-production.md), [21](m4-production-ml-payments/labs/21-delayed-labels.md), [22](m4-production-ml-payments/labs/22-calibration-and-thresholds.md), [23](m4-production-ml-payments/labs/23-selective-labels-and-exploration.md), [16](m3-more-of-the-map/labs/16-forecast-demand.md), [20](m4-production-ml-payments/labs/20-training-serving-skew.md), [24](m4-production-ml-payments/labs/24-shadow-challenger.md), [25](m4-production-ml-payments/labs/25-experiments-with-late-labels.md), [17](m3-more-of-the-map/labs/17-anomaly-windows.md), [26](m4-production-ml-payments/labs/26-drift-monitoring.md), [13](m3-more-of-the-map/labs/13-two-stage-retrieval-and-ranking.md), [27](m4-production-ml-payments/labs/27-audit-an-ai-written-pipeline.md), then [Capstone A](capstones/a-card-fraud/README.md) with its timed mock, then 18, 28 to 40, and Capstones B and C. At 3 sessions a week, Capstone A starts in about week 9. M8 to M11 come after this track, in the default order; lab 50 (seed noise and paired comparisons) is the one to pull forward if an interviewer may ask how you know an offline win is real.
 - **Minimum path** (12 labs, the interview-weighted core):
 
@@ -186,6 +189,36 @@ Compute is measured from the reference runs on this Mac. A precomputed step runs
 
   With 3 more hours, add [32](m5-under-the-hood/labs/32-gradient-boosting-by-hand.md) Gradient boosting by hand, [08](m2-dont-fool-yourself/labs/08-feature-importance-and-reason-codes.md) Reason codes and [26](m4-production-ml-payments/labs/26-drift-monitoring.md) Drift.
 - **Pace:** at 3 sessions a week the 52 labs take about 17.5 weeks and the 16 capstone sessions about 5.5 more, about 23 weeks in all, plus about 3 hours a week of borrowed video as the second contact. Labs 30, 38 and 39 need their video before the lab (2 evenings each), so put them in lighter weeks.
+
+### Bottom-up path
+
+**Start in chat with linear regression.** Use one synthetic example and plain Python. Work through one prediction, then compare it with the target to define the error. Add one weight update when those two pieces make sense. Do this before opening a lab script or installing anything.
+
+```python
+x = 2
+target = 7
+slope = 2
+intercept = 1
+prediction = slope * x + intercept
+```
+
+| Stage | Lab order | How the pieces fit |
+|---|---|---|
+| 1. Foundations | [28](m5-under-the-hood/labs/28-sgd-by-hand.md), [29](m5-under-the-hood/labs/29-softmax-and-cross-entropy.md), [41](m8-classical-models/labs/41-linear-regression-three-ways.md), 42, 30, 31, 32 | **Under the hood** teaches the update step, how to score classification errors, and how to compute gradients through several operations. **Classical models** applies these ideas to fitting a line and classifying text. Trees add another way to learn from tabular data. |
+| 2. Deep nets on a Mac | 34 to 37, then 44 | Use those training ideas in an image network. Learn how learning rates, starting weights and regularisation affect training. Then study what happens as model capacity changes. |
+| 3. Whole game and evaluation | 01 to 05, then 33, then 06 to 11 | Use libraries to train and serve full models, starting with pet breeds. Build on the recommender from lab 05 by opening up its embeddings in lab 33. Then learn how to test models on unseen data and find misleading scores. |
+| 4. Applied systems and specialised models | Follow the list below in order | Use the same habits in payments, search and language models. Then study ways to learn representations, decisions and how training behaves across experiments. |
+
+In stage 4, work through one topic at a time.
+
+1. **Production machine learning for payments.** Do lab 16 from **More of the map** first, then 19 to 27 and Capstone A. Use splits, metrics and models from earlier labs to decide what data a payment score can use, how to set a decision threshold, and how to test and monitor a rollout. Lab 26 returns to the forecast from lab 16.
+2. **More of the map.** Do 12, 13, 17, 18, then 43. Compare ways to retrieve and rank items, detect unusual events and group similar examples. Lab 43 builds on the clustering from lab 18.
+3. **Language models.** Do 38 to 40, then 14 and 15, then Capstones B and C. Build a tokenizer, train a small model to predict the next token, and compare prompting with fine-tuning. Then evaluate model answers and run a local model as part of a service.
+4. **Representations and diffusion.** Do 45 and 46. Reuse the image networks and retrieval ideas to learn embeddings, then build a model that generates samples by removing noise.
+5. **Reinforcement learning.** Do Capstone D, then 47 to 49. Start with recommendation choices and feedback, then study how to learn when a decision changes what happens next.
+6. **Training dynamics.** Do 50 to 52. Return to the image and language models to study how to compare runs and how batch size, learning rate and regularisation interact.
+
+Use the existing lab numbers to find each session in [All 52 labs](#all-52-labs).
 
 ## Concepts come back
 

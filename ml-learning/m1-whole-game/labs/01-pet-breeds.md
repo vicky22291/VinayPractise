@@ -16,7 +16,7 @@
 
 ## 0. Retrieval (0:00, 5 min, closed book, no AI)
 
-This is the first lab, so `../../quiz-bank.md` has no due cards yet. The AI asks items 20, 24 and 26 of the fastbook chapter 1 questionnaire instead, one at a time. Do not look them up first.
+The AI asks due cards from `../../quiz-bank.md`, one at a time. If the bank is empty, it asks items 20, 24 and 26 of the fastbook chapter 1 questionnaire. Keep both sources closed during retrieval.
 
 Ungraded warm-up: after each answer the AI gives the chapter's answer in two sentences. These items do not go into `../../quiz-bank.md`.
 
